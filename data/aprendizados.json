@@ -1,0 +1,24 @@
+[
+  {
+    "id": "20260317_191425",
+    "data": "2026-03-17",
+    "data_iso": "2026-03-17T19:14:25.978027",
+    "resumo": "Win rate de 0% em 8 trades (últimos 30 dias).",
+    "detalhes": "**Resumo:** 8 operações com taxa de acerto de 0.0%.\n**Retorno médio por trade:** -2.10%.\n**Retorno acumulado:** -16.78%.\n**Estratégia que mais lucrou:** Reversão à média.\n\n**O que isso significa?** O robô usa essas métricas para ajustar filtros nas próximas simulações.",
+    "tipo": "simulacao",
+    "dias": 30,
+    "dados": {
+      "por_estrategia": {
+        "mean": {
+          "mean_reversion": -2.0979020979020837
+        },
+        "count": {
+          "mean_reversion": 8
+        },
+        "sum": {
+          "mean_reversion": -16.78321678321667
+        }
+      }
+    }
+  }
+]

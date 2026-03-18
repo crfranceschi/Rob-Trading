@@ -1,0 +1,434 @@
+[
+  {
+    "ticker": "BAC",
+    "action": "buy",
+    "explanation": "Preço na banda inferior de Bollinger e RSI sobrevendido (23.7). Possível reversão de alta.",
+    "price": 49.83000183105469,
+    "quantity": 1,
+    "timestamp": "2026-03-17T18:33:46.566910"
+  },
+  {
+    "ticker": "BAC",
+    "action": "buy",
+    "explanation": "Preço na banda inferior de Bollinger e RSI sobrevendido (25.3). Possível reversão de alta.",
+    "price": 47.130001068115234,
+    "quantity": 1,
+    "timestamp": "2026-03-17T18:33:46.837628"
+  },
+  {
+    "ticker": "BAC",
+    "action": "buy",
+    "explanation": "Preço na banda inferior de Bollinger e RSI sobrevendido (23.7). Possível reversão de alta.",
+    "price": 49.83000183105469,
+    "quantity": 1,
+    "timestamp": "2026-03-17T18:37:02.511539"
+  },
+  {
+    "ticker": "BAC",
+    "action": "buy",
+    "explanation": "Preço na banda inferior de Bollinger e RSI sobrevendido (25.3). Possível reversão de alta.",
+    "price": 47.130001068115234,
+    "quantity": 1,
+    "timestamp": "2026-03-17T18:37:02.775091"
+  },
+  {
+    "ticker": "BAC",
+    "action": "buy",
+    "explanation": "Preço na banda inferior de Bollinger e RSI sobrevendido (23.7). Possível reversão de alta.",
+    "price": 49.83000183105469,
+    "quantity": 1,
+    "timestamp": "2026-03-17T18:37:40.477724"
+  },
+  {
+    "ticker": "BAC",
+    "action": "buy",
+    "explanation": "Preço na banda inferior de Bollinger e RSI sobrevendido (25.3). Possível reversão de alta.",
+    "price": 47.130001068115234,
+    "quantity": 1,
+    "timestamp": "2026-03-17T18:37:40.752562"
+  },
+  {
+    "ticker": "WEGE3.SA",
+    "action": "buy",
+    "explanation": "Preço na banda inferior de Bollinger e RSI sobrevendido (25.2). Possível reversão de alta.",
+    "price": 47.34,
+    "quantity": 1,
+    "timestamp": "2026-03-17T19:10:51.978188"
+  },
+  {
+    "ticker": "GGBR4.SA",
+    "action": "buy",
+    "explanation": "Preço na banda inferior de Bollinger e RSI sobrevendido (23.4). Possível reversão de alta.",
+    "price": 19.86,
+    "quantity": 2,
+    "timestamp": "2026-03-17T19:10:51.978732"
+  },
+  {
+    "ticker": "ITUB4.SA",
+    "action": "buy",
+    "explanation": "Preço na banda inferior de Bollinger e RSI sobrevendido (24.5). Possível reversão de alta.",
+    "price": 43.51,
+    "quantity": 1,
+    "timestamp": "2026-03-17T19:10:51.999289"
+  },
+  {
+    "ticker": "RADL3.SA",
+    "action": "buy",
+    "explanation": "Preço na banda inferior de Bollinger e RSI sobrevendido (23.9). Possível reversão de alta.",
+    "price": 23.99,
+    "quantity": 2,
+    "timestamp": "2026-03-17T19:10:51.999677"
+  },
+  {
+    "ticker": "GGBR4.SA",
+    "action": "buy",
+    "explanation": "Preço na banda inferior de Bollinger e RSI sobrevendido (11.8). Possível reversão de alta.",
+    "price": 18.9,
+    "quantity": 2,
+    "timestamp": "2026-03-17T19:10:52.020435"
+  },
+  {
+    "ticker": "FLRY3.SA",
+    "action": "buy",
+    "explanation": "Preço na banda inferior de Bollinger e RSI sobrevendido (28.8). Possível reversão de alta.",
+    "price": 16.02,
+    "quantity": 3,
+    "timestamp": "2026-03-17T19:10:52.020782"
+  },
+  {
+    "ticker": "BBDC4.SA",
+    "action": "buy",
+    "explanation": "Preço na banda inferior de Bollinger e RSI sobrevendido (25.1). Possível reversão de alta.",
+    "price": 19.39,
+    "quantity": 2,
+    "timestamp": "2026-03-17T19:10:52.121931"
+  },
+  {
+    "ticker": "RENT3.SA",
+    "action": "buy",
+    "explanation": "Preço na banda inferior de Bollinger e RSI sobrevendido (28.3). Possível reversão de alta.",
+    "price": 45.17,
+    "quantity": 1,
+    "timestamp": "2026-03-17T19:10:52.122313"
+  },
+  {
+    "ticker": "ABEV3.SA",
+    "action": "buy",
+    "explanation": "Preço na banda inferior de Bollinger e RSI sobrevendido (29.9). Possível reversão de alta.",
+    "price": 14.95,
+    "quantity": 3,
+    "timestamp": "2026-03-17T19:10:52.122572"
+  },
+  {
+    "ticker": "TOTS3.SA",
+    "action": "buy",
+    "explanation": "Preço na banda inferior de Bollinger e RSI sobrevendido (28.8). Possível reversão de alta.",
+    "price": 36.11,
+    "quantity": 1,
+    "timestamp": "2026-03-17T19:10:52.122807"
+  },
+  {
+    "ticker": "TAEE11.SA",
+    "action": "buy",
+    "explanation": "Preço na banda inferior de Bollinger e RSI sobrevendido (29.5). Possível reversão de alta.",
+    "price": 42.11,
+    "quantity": 1,
+    "timestamp": "2026-03-17T19:10:52.123072"
+  },
+  {
+    "ticker": "BBAS3.SA",
+    "action": "buy",
+    "explanation": "Preço na banda inferior de Bollinger e RSI sobrevendido (25.4). Possível reversão de alta.",
+    "price": 23.81,
+    "quantity": 1,
+    "timestamp": "2026-03-17T19:10:52.151426"
+  },
+  {
+    "ticker": "BAC",
+    "action": "buy",
+    "explanation": "Preço na banda inferior de Bollinger e RSI sobrevendido (29.1). Possível reversão de alta.",
+    "price": 46.72,
+    "quantity": 1,
+    "timestamp": "2026-03-17T19:10:52.151918"
+  },
+  {
+    "ticker": "BBDC4.SA",
+    "action": "buy",
+    "explanation": "Preço na banda inferior de Bollinger e RSI sobrevendido (25.8). Possível reversão de alta.",
+    "price": 18.99,
+    "quantity": 2,
+    "timestamp": "2026-03-17T19:10:52.194681"
+  },
+  {
+    "ticker": "RENT3.SA",
+    "action": "buy",
+    "explanation": "Preço na banda inferior de Bollinger e RSI sobrevendido (28.2). Possível reversão de alta.",
+    "price": 43.62,
+    "quantity": 1,
+    "timestamp": "2026-03-17T19:10:52.195117"
+  },
+  {
+    "ticker": "TOTS3.SA",
+    "action": "buy",
+    "explanation": "Preço na banda inferior de Bollinger e RSI sobrevendido (27.6). Possível reversão de alta.",
+    "price": 34.59,
+    "quantity": 1,
+    "timestamp": "2026-03-17T19:10:52.195409"
+  },
+  {
+    "ticker": "WEGE3.SA",
+    "action": "buy",
+    "explanation": "Preço na banda inferior de Bollinger e RSI sobrevendido (25.2). Possível reversão de alta.",
+    "price": 47.34,
+    "quantity": 1,
+    "timestamp": "2026-03-17T19:13:04.236555"
+  },
+  {
+    "ticker": "GGBR4.SA",
+    "action": "buy",
+    "explanation": "Preço na banda inferior de Bollinger e RSI sobrevendido (23.4). Possível reversão de alta.",
+    "price": 19.86,
+    "quantity": 2,
+    "timestamp": "2026-03-17T19:13:04.237422"
+  },
+  {
+    "ticker": "ITUB4.SA",
+    "action": "buy",
+    "explanation": "Preço na banda inferior de Bollinger e RSI sobrevendido (24.5). Possível reversão de alta.",
+    "price": 43.51,
+    "quantity": 1,
+    "timestamp": "2026-03-17T19:13:04.260533"
+  },
+  {
+    "ticker": "RADL3.SA",
+    "action": "buy",
+    "explanation": "Preço na banda inferior de Bollinger e RSI sobrevendido (23.9). Possível reversão de alta.",
+    "price": 23.99,
+    "quantity": 2,
+    "timestamp": "2026-03-17T19:13:04.261245"
+  },
+  {
+    "ticker": "GGBR4.SA",
+    "action": "buy",
+    "explanation": "Preço na banda inferior de Bollinger e RSI sobrevendido (11.8). Possível reversão de alta.",
+    "price": 18.9,
+    "quantity": 2,
+    "timestamp": "2026-03-17T19:13:04.292107"
+  },
+  {
+    "ticker": "FLRY3.SA",
+    "action": "buy",
+    "explanation": "Preço na banda inferior de Bollinger e RSI sobrevendido (28.8). Possível reversão de alta.",
+    "price": 16.02,
+    "quantity": 3,
+    "timestamp": "2026-03-17T19:13:04.292695"
+  },
+  {
+    "ticker": "BBDC4.SA",
+    "action": "buy",
+    "explanation": "Preço na banda inferior de Bollinger e RSI sobrevendido (25.1). Possível reversão de alta.",
+    "price": 19.39,
+    "quantity": 2,
+    "timestamp": "2026-03-17T19:13:04.425652"
+  },
+  {
+    "ticker": "RENT3.SA",
+    "action": "buy",
+    "explanation": "Preço na banda inferior de Bollinger e RSI sobrevendido (28.3). Possível reversão de alta.",
+    "price": 45.17,
+    "quantity": 1,
+    "timestamp": "2026-03-17T19:13:04.426660"
+  },
+  {
+    "ticker": "ABEV3.SA",
+    "action": "buy",
+    "explanation": "Preço na banda inferior de Bollinger e RSI sobrevendido (29.9). Possível reversão de alta.",
+    "price": 14.95,
+    "quantity": 3,
+    "timestamp": "2026-03-17T19:13:04.427087"
+  },
+  {
+    "ticker": "TOTS3.SA",
+    "action": "buy",
+    "explanation": "Preço na banda inferior de Bollinger e RSI sobrevendido (28.8). Possível reversão de alta.",
+    "price": 36.11,
+    "quantity": 1,
+    "timestamp": "2026-03-17T19:13:04.427466"
+  },
+  {
+    "ticker": "TAEE11.SA",
+    "action": "buy",
+    "explanation": "Preço na banda inferior de Bollinger e RSI sobrevendido (29.5). Possível reversão de alta.",
+    "price": 42.11,
+    "quantity": 1,
+    "timestamp": "2026-03-17T19:13:04.429443"
+  },
+  {
+    "ticker": "BBAS3.SA",
+    "action": "buy",
+    "explanation": "Preço na banda inferior de Bollinger e RSI sobrevendido (25.4). Possível reversão de alta.",
+    "price": 23.81,
+    "quantity": 1,
+    "timestamp": "2026-03-17T19:13:04.467179"
+  },
+  {
+    "ticker": "BAC",
+    "action": "buy",
+    "explanation": "Preço na banda inferior de Bollinger e RSI sobrevendido (29.1). Possível reversão de alta.",
+    "price": 46.72,
+    "quantity": 1,
+    "timestamp": "2026-03-17T19:13:04.467938"
+  },
+  {
+    "ticker": "BBDC4.SA",
+    "action": "buy",
+    "explanation": "Preço na banda inferior de Bollinger e RSI sobrevendido (25.8). Possível reversão de alta.",
+    "price": 18.99,
+    "quantity": 2,
+    "timestamp": "2026-03-17T19:13:04.504565"
+  },
+  {
+    "ticker": "RENT3.SA",
+    "action": "buy",
+    "explanation": "Preço na banda inferior de Bollinger e RSI sobrevendido (28.2). Possível reversão de alta.",
+    "price": 43.62,
+    "quantity": 1,
+    "timestamp": "2026-03-17T19:13:04.505196"
+  },
+  {
+    "ticker": "TOTS3.SA",
+    "action": "buy",
+    "explanation": "Preço na banda inferior de Bollinger e RSI sobrevendido (27.6). Possível reversão de alta.",
+    "price": 34.59,
+    "quantity": 1,
+    "timestamp": "2026-03-17T19:13:04.505629"
+  },
+  {
+    "ticker": "WEGE3.SA",
+    "action": "buy",
+    "explanation": "Preço na banda inferior de Bollinger e RSI sobrevendido (25.2). Possível reversão de alta.",
+    "price": 47.34,
+    "quantity": 1,
+    "timestamp": "2026-03-17T19:14:25.731467"
+  },
+  {
+    "ticker": "GGBR4.SA",
+    "action": "buy",
+    "explanation": "Preço na banda inferior de Bollinger e RSI sobrevendido (23.4). Possível reversão de alta.",
+    "price": 19.86,
+    "quantity": 2,
+    "timestamp": "2026-03-17T19:14:25.732083"
+  },
+  {
+    "ticker": "ITUB4.SA",
+    "action": "buy",
+    "explanation": "Preço na banda inferior de Bollinger e RSI sobrevendido (24.5). Possível reversão de alta.",
+    "price": 43.51,
+    "quantity": 1,
+    "timestamp": "2026-03-17T19:14:25.754337"
+  },
+  {
+    "ticker": "RADL3.SA",
+    "action": "buy",
+    "explanation": "Preço na banda inferior de Bollinger e RSI sobrevendido (23.9). Possível reversão de alta.",
+    "price": 23.99,
+    "quantity": 2,
+    "timestamp": "2026-03-17T19:14:25.754985"
+  },
+  {
+    "ticker": "GGBR4.SA",
+    "action": "buy",
+    "explanation": "Preço na banda inferior de Bollinger e RSI sobrevendido (11.8). Possível reversão de alta.",
+    "price": 18.9,
+    "quantity": 2,
+    "timestamp": "2026-03-17T19:14:25.776779"
+  },
+  {
+    "ticker": "FLRY3.SA",
+    "action": "buy",
+    "explanation": "Preço na banda inferior de Bollinger e RSI sobrevendido (28.8). Possível reversão de alta.",
+    "price": 16.02,
+    "quantity": 3,
+    "timestamp": "2026-03-17T19:14:25.777384"
+  },
+  {
+    "ticker": "BBDC4.SA",
+    "action": "buy",
+    "explanation": "Preço na banda inferior de Bollinger e RSI sobrevendido (25.1). Possível reversão de alta.",
+    "price": 19.39,
+    "quantity": 2,
+    "timestamp": "2026-03-17T19:14:25.876033"
+  },
+  {
+    "ticker": "RENT3.SA",
+    "action": "buy",
+    "explanation": "Preço na banda inferior de Bollinger e RSI sobrevendido (28.3). Possível reversão de alta.",
+    "price": 45.17,
+    "quantity": 1,
+    "timestamp": "2026-03-17T19:14:25.877057"
+  },
+  {
+    "ticker": "ABEV3.SA",
+    "action": "buy",
+    "explanation": "Preço na banda inferior de Bollinger e RSI sobrevendido (29.9). Possível reversão de alta.",
+    "price": 14.95,
+    "quantity": 3,
+    "timestamp": "2026-03-17T19:14:25.877806"
+  },
+  {
+    "ticker": "TOTS3.SA",
+    "action": "buy",
+    "explanation": "Preço na banda inferior de Bollinger e RSI sobrevendido (28.8). Possível reversão de alta.",
+    "price": 36.11,
+    "quantity": 1,
+    "timestamp": "2026-03-17T19:14:25.878337"
+  },
+  {
+    "ticker": "TAEE11.SA",
+    "action": "buy",
+    "explanation": "Preço na banda inferior de Bollinger e RSI sobrevendido (29.5). Possível reversão de alta.",
+    "price": 42.11,
+    "quantity": 1,
+    "timestamp": "2026-03-17T19:14:25.878861"
+  },
+  {
+    "ticker": "BBAS3.SA",
+    "action": "buy",
+    "explanation": "Preço na banda inferior de Bollinger e RSI sobrevendido (25.4). Possível reversão de alta.",
+    "price": 23.81,
+    "quantity": 1,
+    "timestamp": "2026-03-17T19:14:25.908250"
+  },
+  {
+    "ticker": "BAC",
+    "action": "buy",
+    "explanation": "Preço na banda inferior de Bollinger e RSI sobrevendido (29.1). Possível reversão de alta.",
+    "price": 46.72,
+    "quantity": 1,
+    "timestamp": "2026-03-17T19:14:25.908962"
+  },
+  {
+    "ticker": "BBDC4.SA",
+    "action": "buy",
+    "explanation": "Preço na banda inferior de Bollinger e RSI sobrevendido (25.8). Possível reversão de alta.",
+    "price": 18.99,
+    "quantity": 2,
+    "timestamp": "2026-03-17T19:14:25.939535"
+  },
+  {
+    "ticker": "RENT3.SA",
+    "action": "buy",
+    "explanation": "Preço na banda inferior de Bollinger e RSI sobrevendido (28.2). Possível reversão de alta.",
+    "price": 43.62,
+    "quantity": 1,
+    "timestamp": "2026-03-17T19:14:25.940265"
+  },
+  {
+    "ticker": "TOTS3.SA",
+    "action": "buy",
+    "explanation": "Preço na banda inferior de Bollinger e RSI sobrevendido (27.6). Possível reversão de alta.",
+    "price": 34.59,
+    "quantity": 1,
+    "timestamp": "2026-03-17T19:14:25.941104"
+  }
+]

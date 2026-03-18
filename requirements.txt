@@ -1,0 +1,23 @@
+numpy>=1.26.0
+pandas>=2.2.0
+yfinance>=0.2.40
+requests>=2.32.0
+PyYAML>=6.0.1
+python-dotenv>=1.0.1
+scikit-learn>=1.4.0
+xgboost>=2.0.0
+statsmodels>=0.14.0
+# prophet>=1.1.5  # opcional para séries temporais; descomente se precisar
+vaderSentiment>=3.3.2
+nltk>=3.8.1
+SQLAlchemy>=2.0.0
+# pyarrow>=15.0.0  # opcional para cache parquet
+streamlit>=1.33.0
+watchdog>=4.0.0  # melhora desempenho do Streamlit ao assistir alterações em arquivos
+matplotlib>=3.8.0
+plotly>=5.19.0
+pydantic>=2.6.0
+pytest>=8.0.0
+# MetaTrader 5 — para execução via XP/MT5 (terminal MT5 deve estar aberto)
+# Em Mac pode exigir configuração extra; em Windows funciona diretamente
+MetaTrader5>=5.0.45

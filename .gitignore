@@ -1,0 +1,26 @@
+# Credenciais e dados sensíveis
+config.yaml
+.env
+.env.local
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+
+# Dados de trading (opcional - descomente se não versionar)
+# data/
+# data/*.json
+# data/*.csv
+# data/*.db
+
+# Sistema e cache
+.DS_Store
+.pytest_cache/
+logs/

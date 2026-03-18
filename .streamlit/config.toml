@@ -1,0 +1,7 @@
+# Tema escuro TradingView com contraste WCAG AA
+[theme]
+base = "dark"
+primaryColor = "#2962ff"
+backgroundColor = "#131722"
+secondaryBackgroundColor = "#1e222d"
+textColor = "#e2e8f0"
