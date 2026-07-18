@@ -5,141 +5,163 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>J.A.R.V.I.S.</title>
 <style>
-/* ═══════════════════ TEMA (ciano / azul-elétrico — Jarvis clássico) ═══════════════════ */
+/* ═══════════════════ TEMA — azul reator (ciano) ═══════════════════ */
 :root{
   --accent:#28e0ff;
-  --accent-2:#0a84ff;
+  --accent-2:#7c4dff;
   --accent-dim:#1a6f85;
-  --bg:#03070d;
+  --violet:#8b7cff;
+  --bg:#03060c;
   --bg-2:#060d18;
   --panel:rgba(10,22,38,.72);
   --panel-line:rgba(40,224,255,.22);
   --text:#cfeffb;
   --text-dim:#6f93a6;
-  --acao:#28e0ff;
-  --info:#7ad3a0;
-  --ruido:#5a6a78;
-  --danger:#ff5b6e;
-  --warn:#ffce54;
+  --acao:#28e0ff;--info:#7ad3a0;--ruido:#5a6a78;
+  --danger:#ff5b6e;--warn:#ffce54;
   --font:'Segoe UI',Roboto,-apple-system,system-ui,sans-serif;
-  --mono:'Consolas','SF Mono',monospace;
+  --mono:ui-monospace,'SF Mono','Consolas','Roboto Mono',monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
-body{
-  background:radial-gradient(circle at 50% -10%,var(--bg-2),var(--bg) 60%);
-  color:var(--text);font-family:var(--font);overflow:hidden;
-  -webkit-font-smoothing:antialiased;
-}
-/* grade de fundo sutil */
-body::before{
-  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.35;
-  background-image:linear-gradient(var(--panel-line) 1px,transparent 1px),
-                   linear-gradient(90deg,var(--panel-line) 1px,transparent 1px);
-  background-size:48px 48px;
-  mask-image:radial-gradient(circle at 50% 40%,#000,transparent 80%);
-}
-#app{position:relative;z-index:1;height:100%;display:flex;flex-direction:column}
+body{background:radial-gradient(circle at 50% -10%,var(--bg-2),var(--bg) 60%);color:var(--text);
+  font-family:var(--font);overflow:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.35;
+  background-image:linear-gradient(var(--panel-line) 1px,transparent 1px),linear-gradient(90deg,var(--panel-line) 1px,transparent 1px);
+  background-size:48px 48px;mask-image:radial-gradient(circle at 50% 40%,#000,transparent 80%)}
 
-/* ═══════════════════ HEADER + REATOR ═══════════════════ */
-header{display:flex;align-items:center;gap:18px;padding:16px 22px;border-bottom:1px solid var(--panel-line);
+/* ═══════════════════ TELA 1 · BOOT ═══════════════════ */
+#boot,#ativacao{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 40%,var(--bg-2),var(--bg));transition:opacity .8s ease}
+.fade-out{opacity:0;pointer-events:none}
+.escondido{display:none!important}
+.nome-grande{font-family:var(--mono);font-weight:800;letter-spacing:.16em;font-size:clamp(34px,9vw,88px);
+  background:linear-gradient(120deg,var(--accent),var(--violet) 80%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  text-align:center;text-shadow:0 0 44px rgba(40,224,255,.25)}
+.hr-grad{width:min(420px,72vw);height:2px;margin:22px 0;border:none;
+  background:linear-gradient(90deg,transparent,var(--accent),var(--violet),transparent)}
+.sinc{font-family:var(--mono);letter-spacing:.35em;font-size:12px;color:var(--accent);animation:pisca 1.1s steps(2) infinite}
+@keyframes pisca{50%{opacity:.15}}
+.ver{position:fixed;bottom:22px;font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:var(--text-dim)}
+.btn-ativar{margin-top:28px;font-family:var(--mono);letter-spacing:.2em;font-size:16px;color:var(--accent);
+  background:rgba(40,224,255,.06);border:1px solid var(--accent);border-radius:14px;padding:16px 34px;cursor:pointer;
+  box-shadow:0 0 22px rgba(40,224,255,.18);transition:.2s}
+.btn-ativar:hover{background:rgba(40,224,255,.16);box-shadow:0 0 36px rgba(40,224,255,.35);transform:translateY(-2px)}
+.dica-ativar{margin-top:16px;font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:var(--text-dim)}
+
+/* ═══════════════════ APP ═══════════════════ */
+#app{position:relative;z-index:1;height:100%;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:14px;padding:14px 22px;border-bottom:1px solid var(--panel-line);
   background:linear-gradient(180deg,rgba(6,13,24,.9),transparent)}
-.reator{width:64px;height:64px;position:relative;flex:0 0 auto}
-.reator .anel{position:absolute;inset:0;border-radius:50%;border:2px solid var(--accent);
-  box-shadow:0 0 18px var(--accent),inset 0 0 14px var(--accent-dim)}
-.reator .anel.a2{inset:8px;border-color:var(--accent-2);animation:girar 8s linear infinite;
-  border-style:dashed;box-shadow:0 0 10px var(--accent-2)}
-.reator .anel.a3{inset:16px;border-color:var(--accent);opacity:.6;animation:girar 5s linear infinite reverse}
-.reator .nucleo{position:absolute;inset:24px;border-radius:50%;background:radial-gradient(circle,#fff,var(--accent) 55%,transparent);
-  box-shadow:0 0 26px var(--accent);animation:pulsar 2.4s ease-in-out infinite}
-.reator.falando .nucleo{animation:pulsar .5s ease-in-out infinite}
-.reator.ouvindo .anel{border-color:var(--warn);box-shadow:0 0 20px var(--warn)}
-@keyframes girar{to{transform:rotate(360deg)}}
-@keyframes pulsar{0%,100%{transform:scale(.82);opacity:.85}50%{transform:scale(1);opacity:1}}
-.titulo h1{font-size:26px;letter-spacing:8px;font-weight:600;
-  background:linear-gradient(90deg,var(--accent),#fff,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
-.titulo .sub{font-size:11px;letter-spacing:3px;color:var(--text-dim);text-transform:uppercase}
-.status-antena{margin-left:auto;font-size:11px;letter-spacing:1px;display:flex;align-items:center;gap:7px;
-  color:var(--text-dim);border:1px solid var(--panel-line);padding:6px 12px;border-radius:20px}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--danger);box-shadow:0 0 8px var(--danger)}
-.status-antena.on .dot{background:var(--info);box-shadow:0 0 8px var(--info)}
-.hud-badge{margin-left:12px;font-size:11px;letter-spacing:1px;display:none;align-items:center;gap:6px;
+.titulo h1{font-size:22px;letter-spacing:7px;font-weight:600;
+  background:linear-gradient(90deg,var(--accent),#fff,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.titulo .sub{font-size:10px;letter-spacing:3px;color:var(--text-dim);text-transform:uppercase}
+.hud-badge{margin-left:auto;font-size:11px;letter-spacing:1px;display:none;align-items:center;gap:6px;
   color:#02121a;background:var(--acao);font-weight:700;padding:6px 12px;border-radius:20px;box-shadow:0 0 14px var(--acao)}
 .hud-badge.show{display:flex}
-.icon-btn{background:transparent;border:1px solid var(--panel-line);color:var(--accent);width:40px;height:40px;
-  border-radius:10px;cursor:pointer;font-size:18px;transition:.2s;margin-left:10px}
+.status-antena{margin-left:12px;font-size:11px;letter-spacing:1px;display:flex;align-items:center;gap:7px;color:var(--text-dim);
+  border:1px solid var(--panel-line);padding:6px 12px;border-radius:20px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--danger);box-shadow:0 0 8px var(--danger)}
+.status-antena.on .dot{background:var(--info);box-shadow:0 0 8px var(--info)}
+.icon-btn{background:transparent;border:1px solid var(--panel-line);color:var(--accent);width:40px;height:40px;border-radius:10px;
+  cursor:pointer;font-size:18px;transition:.2s;margin-left:10px}
 .icon-btn:hover{background:rgba(40,224,255,.12);box-shadow:0 0 12px var(--accent-dim)}
 
-/* ═══════════════════ NAV ═══════════════════ */
-nav{display:flex;gap:4px;padding:10px 22px 0;flex-wrap:wrap}
+.key-bar{display:flex;gap:8px;padding:8px 22px;border-bottom:1px solid var(--panel-line);background:rgba(3,6,12,.6)}
+.key-bar input{flex:1;background:rgba(0,0,0,.35);border:1px solid var(--panel-line);border-radius:9px;color:var(--text);
+  padding:8px 12px;font-family:var(--mono);font-size:12px;outline:none}
+.key-bar input:focus{border-color:var(--accent)}
+.key-bar .ok{color:var(--info);font-size:11px;align-self:center;letter-spacing:1px}
+
+nav{display:flex;gap:2px;padding:8px 16px 0;flex-wrap:wrap}
 nav button{background:transparent;border:none;border-bottom:2px solid transparent;color:var(--text-dim);
-  font-family:var(--font);font-size:13px;letter-spacing:2px;padding:10px 16px;cursor:pointer;transition:.2s;text-transform:uppercase}
+  font-family:var(--font);font-size:12px;letter-spacing:2px;padding:9px 13px;cursor:pointer;transition:.2s;text-transform:uppercase}
 nav button:hover{color:var(--text)}
 nav button.ativo{color:var(--accent);border-bottom-color:var(--accent);text-shadow:0 0 10px var(--accent-dim)}
-nav button .mini-badge{background:var(--acao);color:#02121a;font-weight:700;border-radius:10px;padding:1px 6px;font-size:10px;margin-left:6px}
+nav button .mini-badge{background:var(--acao);color:#02121a;font-weight:700;border-radius:10px;padding:1px 6px;font-size:10px;margin-left:5px}
 
-/* ═══════════════════ MAIN / PAINÉIS ═══════════════════ */
 main{flex:1;overflow:hidden;position:relative}
-.painel{position:absolute;inset:0;padding:20px 22px;overflow-y:auto;display:none;animation:entrar .35s ease}
+.painel{position:absolute;inset:0;padding:18px 22px;overflow-y:auto;display:none;animation:entrar .35s ease}
 .painel.ativo{display:block}
-@keyframes entrar{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.painel::-webkit-scrollbar{width:8px}
-.painel::-webkit-scrollbar-thumb{background:var(--accent-dim);border-radius:4px}
-
-.card{background:var(--panel);border:1px solid var(--panel-line);border-radius:14px;padding:16px 18px;margin-bottom:14px;
-  backdrop-filter:blur(6px);animation:entrar .4s ease}
+@keyframes entrar{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.painel::-webkit-scrollbar{width:8px}.painel::-webkit-scrollbar-thumb{background:var(--accent-dim);border-radius:4px}
+.card{background:var(--panel);border:1px solid var(--panel-line);border-radius:14px;padding:16px 18px;margin-bottom:14px;backdrop-filter:blur(6px);animation:entrar .4s ease}
 .card h3{font-size:13px;letter-spacing:2px;color:var(--accent);text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:8px}
-.aviso-offline{border-color:var(--warn);color:var(--warn);font-size:13px;padding:14px 16px}
+.aviso-offline{border-color:var(--warn);color:var(--warn);font-size:13px}
 .vazio{color:var(--text-dim);font-size:13px;padding:8px 0}
-
-/* ═══════════════════ CHAT ═══════════════════ */
-#painel-chat{display:flex;flex-direction:column;padding:0}
-#chat-log{flex:1;overflow-y:auto;padding:22px;display:flex;flex-direction:column;gap:14px}
-.msg{max-width:78%;padding:12px 16px;border-radius:14px;font-size:14px;line-height:1.5;animation:entrar .3s ease;white-space:pre-wrap}
-.msg.user{align-self:flex-end;background:linear-gradient(135deg,var(--accent-2),var(--accent-dim));color:#02121a;font-weight:500}
-.msg.jarvis{align-self:flex-start;background:var(--panel);border:1px solid var(--panel-line)}
-.msg.jarvis .quem{font-size:10px;letter-spacing:2px;color:var(--accent);margin-bottom:4px;text-transform:uppercase}
-.chat-entrada{display:flex;gap:10px;padding:16px 22px;border-top:1px solid var(--panel-line);background:var(--bg-2)}
-.chat-entrada input{flex:1;background:rgba(0,0,0,.35);border:1px solid var(--panel-line);border-radius:12px;
-  color:var(--text);padding:13px 16px;font-family:var(--font);font-size:14px;outline:none}
-.chat-entrada input:focus{border-color:var(--accent);box-shadow:0 0 12px var(--accent-dim)}
-.btn{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#02121a;border:none;border-radius:12px;
-  padding:0 20px;font-weight:700;letter-spacing:1px;cursor:pointer;font-size:13px;transition:.2s}
+.btn{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#02121a;border:none;border-radius:12px;padding:11px 18px;
+  font-weight:700;letter-spacing:1px;cursor:pointer;font-size:13px;transition:.2s}
 .btn:hover{box-shadow:0 0 16px var(--accent-dim);transform:translateY(-1px)}
 .btn.sec{background:transparent;border:1px solid var(--panel-line);color:var(--accent)}
-.btn.mic{width:52px;padding:0;font-size:20px}
-.btn.mic.ativo{background:var(--warn);animation:pulsar 1s infinite}
 .btn.mini{padding:6px 12px;font-size:11px;border-radius:8px}
 
-/* ═══════════════════ SECOND BRAIN / GRAFO ═══════════════════ */
-#grafo-wrap{position:relative;height:340px;border:1px solid var(--panel-line);border-radius:14px;overflow:hidden;background:radial-gradient(circle at 50% 50%,var(--bg-2),var(--bg))}
-#grafo{width:100%;height:100%;display:block}
-.brain-add{display:flex;gap:10px;margin-top:14px}
-.brain-add input{flex:1;background:rgba(0,0,0,.35);border:1px solid var(--panel-line);border-radius:10px;color:var(--text);padding:11px 14px;outline:none}
-.mem-item{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--panel-line);border-radius:10px;margin-bottom:8px;font-size:13px}
-.mem-item .tag{font-size:10px;padding:2px 8px;border-radius:8px;letter-spacing:1px;text-transform:uppercase;flex:0 0 auto}
-.tag.meta{background:rgba(40,224,255,.16);color:var(--accent)}
-.tag.nota{background:rgba(122,211,160,.16);color:var(--info)}
-.mem-item button{margin-left:auto;background:none;border:none;color:var(--ruido);cursor:pointer;font-size:15px}
+/* ═══════════════════ NÚCLEO · ORBE ═══════════════════ */
+#painel-nucleo{display:flex;flex-direction:column;align-items:center;padding-top:8px}
+.orb-wrap{position:relative;width:230px;height:230px;margin:6px auto 4px;flex:0 0 auto}
+.orb{position:absolute;inset:0;cursor:pointer}
+.orb .ring{position:absolute;border-radius:50%;border:2px solid var(--accent);inset:0;box-shadow:0 0 20px var(--accent),inset 0 0 20px var(--accent-dim)}
+.orb .ring.r2{inset:20px;border-color:var(--violet);border-style:dashed;box-shadow:0 0 14px var(--violet);animation:girar 9s linear infinite}
+.orb .ring.r3{inset:40px;border-color:var(--accent);opacity:.6;animation:girar 6s linear infinite reverse}
+.orb .core{position:absolute;inset:70px;border-radius:50%;background:radial-gradient(circle,#fff,var(--accent) 55%,transparent);
+  box-shadow:0 0 40px var(--accent);animation:pulso 2.6s ease-in-out infinite}
+.orb .wave{position:absolute;inset:0;border-radius:50%;border:2px solid var(--accent);opacity:0}
+@keyframes girar{to{transform:rotate(360deg)}}
+@keyframes pulso{0%,100%{transform:scale(.82);opacity:.85}50%{transform:scale(1);opacity:1}}
+@keyframes onda{0%{transform:scale(.6);opacity:.7}100%{transform:scale(1.15);opacity:0}}
+/* estados */
+.orb.st-ouvindo .ring{border-color:var(--warn);box-shadow:0 0 22px var(--warn)}
+.orb.st-ouvindo .wave{animation:onda 1.6s ease-out infinite}
+.orb.st-ouvindo .wave.w2{animation-delay:.8s}
+.orb.st-pensando .core{animation:pulso .5s ease-in-out infinite}
+.orb.st-pensando .ring.r2{animation-duration:2.2s}
+.orb.st-falando .wave{border-color:var(--accent);animation:onda 2.2s ease-out infinite}
+.orb.st-falando .wave.w2{animation-delay:1.1s}
+.orb.st-falando .core{animation:pulso 1s ease-in-out infinite}
+.fala-lines{text-align:center;max-width:720px;margin:8px auto}
+.fala-lines .voce{color:var(--text-dim);font-size:14px;min-height:20px}
+.fala-lines .voce b{color:var(--accent)}
+.fala-lines .jarvis{color:var(--text);font-size:17px;line-height:1.5;margin-top:8px;min-height:26px}
+.status-linha{font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:var(--accent);text-transform:uppercase;margin-top:10px}
+#chat-log{width:100%;max-width:760px;margin:14px auto 0;display:flex;flex-direction:column;gap:10px;max-height:34vh;overflow-y:auto;padding:0 4px}
+#chat-log::-webkit-scrollbar{width:6px}#chat-log::-webkit-scrollbar-thumb{background:var(--accent-dim);border-radius:3px}
+.msg{max-width:82%;padding:10px 14px;border-radius:13px;font-size:13px;line-height:1.5;white-space:pre-wrap;animation:entrar .3s ease}
+.msg.user{align-self:flex-end;background:linear-gradient(135deg,var(--accent-2),var(--accent-dim));color:#fff;font-weight:500}
+.msg.jarvis{align-self:flex-start;background:var(--panel);border:1px solid var(--panel-line)}
+.entrada{display:flex;gap:9px;width:100%;max-width:760px;margin:14px auto 4px}
+.entrada input{flex:1;background:rgba(0,0,0,.35);border:1px solid var(--panel-line);border-radius:12px;color:var(--text);padding:13px 16px;font-size:14px;outline:none}
+.entrada input:focus{border-color:var(--accent);box-shadow:0 0 12px var(--accent-dim)}
+.icon-act{width:50px;flex:0 0 auto;border:1px solid var(--panel-line);background:transparent;color:var(--accent);border-radius:12px;font-size:19px;cursor:pointer;transition:.2s}
+.icon-act:hover{background:rgba(40,224,255,.12)}
+.icon-act.ativo{background:var(--warn);color:#02121a;animation:pulso 1s infinite}
+
+/* ═══════════════════ SECOND BRAIN ═══════════════════ */
+.brain-top{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.brain-top .tit{font-size:14px;letter-spacing:2px;color:var(--accent)}
+.brain-top .sub{font-size:11px;color:var(--text-dim)}
+.brain-top .cont{margin-left:auto;font-size:12px;color:var(--text-dim);font-family:var(--mono)}
+#grafo-svg{width:100%;border:1px solid var(--panel-line);border-radius:14px;overflow:hidden;background:radial-gradient(circle at 50% 45%,var(--bg-2),var(--bg))}
+#grafo-svg svg{width:100%;height:auto;display:block}
+.no-piscando circle.no-corpo{animation:piscarNo .5s ease 4}
+@keyframes piscarNo{0%,100%{opacity:1}50%{opacity:.25}}
+.legenda{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:12px;font-size:11px}
+.legenda .it{display:flex;align-items:center;gap:6px;color:var(--text-dim)}
+.legenda .it i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.legenda .ok{margin-left:auto;color:var(--info)}
 
 /* ═══════════════════ AGENDA ═══════════════════ */
 .evento{display:flex;gap:12px;align-items:flex-start;padding:11px 4px;border-bottom:1px solid rgba(40,224,255,.08)}
 .evento:last-child{border-bottom:none}
 .evento .bolinha{width:12px;height:12px;border-radius:50%;margin-top:4px;flex:0 0 auto;box-shadow:0 0 8px currentColor}
-.evento .hora{font-family:var(--mono);font-size:13px;color:var(--accent);flex:0 0 62px}
-.evento .info-ev{flex:1}
+.evento .hora{font-family:var(--mono);font-size:13px;color:var(--accent);flex:0 0 64px}
 .evento .info-ev .t{font-size:14px}
-.evento .info-ev .l{font-size:11px;color:var(--text-dim)}
-.evento .cal-nome{font-size:10px;color:var(--text-dim);letter-spacing:1px}
-.dia-grupo{font-size:12px;letter-spacing:2px;color:var(--accent);text-transform:uppercase;margin:16px 0 6px;padding-bottom:4px;border-bottom:1px solid var(--panel-line)}
+.evento .info-ev .l,.evento .cal-nome{font-size:11px;color:var(--text-dim)}
+.dia-grupo{font-size:12px;letter-spacing:2px;color:var(--accent);text-transform:uppercase;margin:14px 0 6px;padding-bottom:4px;border-bottom:1px solid var(--panel-line)}
 .countdown{background:rgba(40,224,255,.12);border:1px solid var(--accent);border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:13px}
 .countdown b{color:var(--accent)}
 
 /* ═══════════════════ E-MAILS ═══════════════════ */
-.balde-tit{font-size:12px;letter-spacing:2px;text-transform:uppercase;margin:6px 0 10px;display:flex;align-items:center;gap:8px;cursor:pointer}
-.balde-acao .balde-tit{color:var(--acao)}
-.balde-info .balde-tit{color:var(--info)}
-.balde-ruido .balde-tit{color:var(--ruido)}
+.balde-tit{font-size:12px;letter-spacing:2px;text-transform:uppercase;margin:4px 0 10px;display:flex;gap:8px;cursor:pointer}
+.balde-acao .balde-tit{color:var(--acao)}.balde-info .balde-tit{color:var(--info)}.balde-ruido .balde-tit{color:var(--ruido)}
 .email-item{border:1px solid var(--panel-line);border-radius:10px;padding:11px 13px;margin-bottom:8px;cursor:pointer;transition:.15s}
 .email-item:hover{border-color:var(--accent);background:rgba(40,224,255,.05)}
 .balde-acao .email-item{border-left:3px solid var(--acao)}
@@ -148,17 +170,15 @@ main{flex:1;overflow:hidden;position:relative}
 .email-top .rem{font-weight:600;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .email-top .quando{font-size:11px;color:var(--text-dim);flex:0 0 auto}
 .email-resumo{font-size:12px;color:var(--text-dim);margin-top:4px}
-.email-trecho{font-size:12px;color:var(--text);margin-top:8px;padding-top:8px;border-top:1px solid var(--panel-line);display:none;white-space:pre-wrap}
-.email-item.aberto .email-trecho{display:block}
 .email-assunto{font-size:12px;color:var(--text);margin-top:2px}
+.email-trecho{font-size:12px;margin-top:8px;padding-top:8px;border-top:1px solid var(--panel-line);display:none;white-space:pre-wrap}
+.email-item.aberto .email-trecho{display:block}
 .triagem-local{font-size:10px;color:var(--warn);letter-spacing:1px;margin-left:8px}
 
 /* ═══════════════════ NOTÍCIAS ═══════════════════ */
 .noticia{display:block;padding:10px 4px;border-bottom:1px solid rgba(40,224,255,.08);text-decoration:none;color:var(--text)}
-.noticia:last-child{border-bottom:none}
-.noticia:hover .n-tit{color:var(--accent)}
-.n-tit{font-size:14px;line-height:1.4}
-.n-meta{font-size:11px;color:var(--text-dim);margin-top:3px}
+.noticia:last-child{border-bottom:none}.noticia:hover .n-tit{color:var(--accent)}
+.n-tit{font-size:14px;line-height:1.4}.n-meta{font-size:11px;color:var(--text-dim);margin-top:3px}
 
 /* ═══════════════════ DIGEST ═══════════════════ */
 #digest-conteudo{font-size:15px;line-height:1.7;white-space:pre-wrap}
@@ -166,67 +186,75 @@ main{flex:1;overflow:hidden;position:relative}
   background:radial-gradient(circle at 50% 0%,rgba(40,224,255,.1),transparent)}
 .digest-hero .clima{font-size:13px;color:var(--text-dim);margin-top:6px}
 
-/* ═══════════════════ MODAL ⚙ ═══════════════════ */
-.modal{position:fixed;inset:0;z-index:50;background:rgba(0,5,12,.82);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:20px}
+/* ═══════════════════ MODAIS ═══════════════════ */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(0,5,12,.82);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:20px}
 .modal.aberto{display:flex}
 .modal-box{background:var(--bg-2);border:1px solid var(--panel-line);border-radius:16px;width:min(720px,100%);max-height:88vh;overflow-y:auto;box-shadow:0 0 40px rgba(40,224,255,.15)}
 .modal-head{display:flex;align-items:center;padding:18px 22px;border-bottom:1px solid var(--panel-line);position:sticky;top:0;background:var(--bg-2);z-index:2}
-.modal-head h2{font-size:16px;letter-spacing:3px;color:var(--accent)}
+.modal-head h2{font-size:15px;letter-spacing:3px;color:var(--accent)}
 .modal-head .fechar{margin-left:auto;background:none;border:none;color:var(--text-dim);font-size:24px;cursor:pointer}
 .modal-body{padding:22px}
-.cfg-tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:18px;border-bottom:1px solid var(--panel-line)}
-.cfg-tabs button{background:none;border:none;border-bottom:2px solid transparent;color:var(--text-dim);padding:9px 14px;cursor:pointer;font-size:12px;letter-spacing:1px;text-transform:uppercase}
+.cfg-tabs{display:flex;gap:2px;flex-wrap:wrap;margin-bottom:18px;border-bottom:1px solid var(--panel-line)}
+.cfg-tabs button{background:none;border:none;border-bottom:2px solid transparent;color:var(--text-dim);padding:9px 13px;cursor:pointer;font-size:12px;letter-spacing:1px;text-transform:uppercase}
 .cfg-tabs button.ativo{color:var(--accent);border-bottom-color:var(--accent)}
-.cfg-sec{display:none}
-.cfg-sec.ativo{display:block}
+.cfg-sec{display:none}.cfg-sec.ativo{display:block}
 label.campo{display:block;margin-bottom:14px}
 label.campo span{display:block;font-size:12px;color:var(--text-dim);margin-bottom:6px;letter-spacing:1px}
-label.campo input,label.campo select,label.campo textarea{width:100%;background:rgba(0,0,0,.35);border:1px solid var(--panel-line);
-  border-radius:10px;color:var(--text);padding:11px 13px;font-family:var(--font);font-size:14px;outline:none}
+label.campo input,label.campo select,label.campo textarea{width:100%;background:rgba(0,0,0,.35);border:1px solid var(--panel-line);border-radius:10px;color:var(--text);padding:11px 13px;font-family:var(--font);font-size:14px;outline:none}
 label.campo input:focus,label.campo select:focus{border-color:var(--accent)}
 .ajuda{font-size:12px;color:var(--text-dim);line-height:1.6;background:rgba(40,224,255,.05);border:1px solid var(--panel-line);border-radius:10px;padding:12px 14px;margin-bottom:16px}
-.ajuda b{color:var(--accent)}
-.ajuda code{font-family:var(--mono);color:var(--warn);font-size:12px}
+.ajuda b{color:var(--accent)}.ajuda code{font-family:var(--mono);color:var(--warn);font-size:12px}
 .item-cfg{border:1px solid var(--panel-line);border-radius:12px;padding:14px;margin-bottom:12px;position:relative}
-.item-cfg .linha{display:flex;gap:10px;flex-wrap:wrap}
-.item-cfg .linha>*{flex:1;min-width:120px}
+.item-cfg .linha{display:flex;gap:10px;flex-wrap:wrap}.item-cfg .linha>*{flex:1;min-width:120px}
 .item-cfg .rm{position:absolute;top:8px;right:10px;background:none;border:none;color:var(--danger);cursor:pointer;font-size:16px}
 .cor-input{max-width:60px!important;flex:0 0 52px!important;padding:4px!important;height:42px}
-.toggle{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;margin-bottom:14px}
-.toggle input{width:auto}
+.toggle{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;margin-bottom:14px}.toggle input{width:auto}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
 .seg button{flex:1;min-width:100px;background:rgba(0,0,0,.3);border:1px solid var(--panel-line);color:var(--text-dim);padding:12px;border-radius:10px;cursor:pointer;font-size:12px;text-align:center}
 .seg button.on{border-color:var(--accent);color:var(--accent);background:rgba(40,224,255,.1)}
 .seg button small{display:block;color:var(--text-dim);font-size:10px;margin-top:3px}
 .modal-foot{padding:16px 22px;border-top:1px solid var(--panel-line);display:flex;gap:10px;position:sticky;bottom:0;background:var(--bg-2)}
-
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--panel);border:1px solid var(--accent);
-  color:var(--text);padding:12px 22px;border-radius:12px;z-index:80;font-size:13px;box-shadow:0 0 20px var(--accent-dim);
-  opacity:0;transition:.3s;pointer-events:none}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--panel);border:1px solid var(--accent);color:var(--text);
+  padding:12px 22px;border-radius:12px;z-index:80;font-size:13px;box-shadow:0 0 20px var(--accent-dim);opacity:0;transition:.3s;pointer-events:none}
 .toast.show{opacity:1}
-@media(max-width:640px){
-  .titulo h1{font-size:20px;letter-spacing:4px}
-  .msg{max-width:90%}
-  nav{padding:8px 12px 0}
-  .painel{padding:14px}
-}
+@media(max-width:640px){.titulo h1{font-size:17px;letter-spacing:4px}.orb-wrap{width:180px;height:180px}.orb .core{inset:56px}.msg{max-width:92%}nav{padding:6px 10px 0}.painel{padding:14px}}
 </style>
 </head>
 <body>
-<div id="app">
+
+<!-- ═══════════ TELA 1 · BOOT ═══════════ -->
+<div id="boot">
+  <div class="nome-grande" id="boot-nome">JARVIS</div>
+  <hr class="hr-grad">
+  <div class="sinc">SINCRONIZANDO DADOS...</div>
+  <div class="ver">v5.0 · REBUILD</div>
+</div>
+
+<!-- ═══════════ TELA 2 · ATIVAÇÃO ═══════════ -->
+<div id="ativacao" class="escondido">
+  <div class="nome-grande" id="ativ-nome">JARVIS</div>
+  <hr class="hr-grad">
+  <button class="btn-ativar" id="btn-ativar">► ATIVAR SISTEMA</button>
+  <div class="dica-ativar">CLIQUE PARA INICIAR</div>
+  <div class="ver">v5.0 · REBUILD</div>
+</div>
+
+<!-- ═══════════ APP ═══════════ -->
+<div id="app" class="escondido">
   <header>
-    <div class="reator" id="reator"><div class="anel a1"></div><div class="anel a2"></div><div class="anel a3"></div><div class="nucleo"></div></div>
-    <div class="titulo">
-      <h1>J.A.R.V.I.S.</h1>
-      <div class="sub">Just A Rather Very Intelligent System</div>
-    </div>
+    <div class="titulo"><h1>J.A.R.V.I.S.</h1><div class="sub">Just A Rather Very Intelligent System</div></div>
     <div class="hud-badge" id="hud-badge">⚡ <span id="hud-acao-n">0</span> AÇÃO</div>
     <div class="status-antena" id="status-antena"><span class="dot"></span><span id="antena-txt">ANTENA OFFLINE</span></div>
     <button class="icon-btn" id="btn-config" title="Configurações">⚙</button>
   </header>
 
+  <div class="key-bar">
+    <input type="password" id="apikey" placeholder="Cole aqui sua API key da Anthropic (sk-ant-...)">
+    <span class="ok" id="apikey-ok"></span>
+  </div>
+
   <nav>
-    <button data-tab="chat" class="ativo">Núcleo</button>
+    <button data-tab="nucleo" class="ativo">Núcleo</button>
     <button data-tab="brain">Second Brain</button>
     <button data-tab="agenda">Agenda</button>
     <button data-tab="emails">E-mails <span class="mini-badge" id="nav-email-badge" style="display:none">0</span></button>
@@ -235,941 +263,776 @@ label.campo input:focus,label.campo select:focus{border-color:var(--accent)}
   </nav>
 
   <main>
-    <!-- CHAT -->
-    <section class="painel ativo" id="painel-chat">
+    <!-- NÚCLEO -->
+    <section class="painel ativo" id="painel-nucleo">
+      <div class="orb-wrap"><div class="orb st-ocioso" id="orb">
+        <div class="wave w1"></div><div class="wave w2"></div>
+        <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div><div class="core"></div>
+      </div></div>
+      <div class="fala-lines">
+        <div class="voce" id="voce-disse"></div>
+        <div class="jarvis" id="jarvis-disse"></div>
+        <div class="status-linha" id="status-linha">EM ESPERA</div>
+      </div>
       <div id="chat-log"></div>
-      <div class="chat-entrada">
-        <button class="btn mic" id="btn-mic" title="Falar">🎙️</button>
-        <input id="chat-input" placeholder="Fale ou digite… (diga 'Jarvis' para ativar por voz)" autocomplete="off">
-        <button class="btn" id="btn-enviar">ENVIAR</button>
+      <div class="entrada">
+        <button class="icon-act" id="btn-mic" title="Falar">🎙️</button>
+        <input id="chat-input" placeholder="ou digite e tecle Enter…" autocomplete="off">
+        <button class="icon-act" id="btn-stop" title="Interromper a fala">⏹️</button>
       </div>
     </section>
 
     <!-- SECOND BRAIN -->
     <section class="painel" id="painel-brain">
       <div class="card">
-        <h3>🧠 Grafo Neural</h3>
-        <div id="grafo-wrap"><canvas id="grafo"></canvas></div>
-      </div>
-      <div class="card">
-        <h3>💾 Memória Viva</h3>
-        <div class="brain-add">
-          <input id="brain-input" placeholder="Adicionar memória ou meta (ex.: 'meta: lançar o Guardian Health')">
-          <button class="btn" id="brain-add-btn">GRAVAR</button>
+        <div class="brain-top">
+          <span style="font-size:18px">🧠</span>
+          <div><div class="tit">SECOND BRAIN</div><div class="sub">memória viva do Chefe · injetada em todo comando</div></div>
+          <span class="cont" id="brain-cont">0 notas · 0 áreas</span>
+          <button class="btn sec mini" id="brain-add">+ nota</button>
+          <button class="btn sec mini" id="brain-reload">↻</button>
         </div>
-        <div id="brain-lista" style="margin-top:14px"></div>
+        <div id="grafo-svg"></div>
+        <div class="legenda" id="legenda"></div>
       </div>
     </section>
 
-    <!-- AGENDA -->
-    <section class="painel" id="painel-agenda">
-      <div id="agenda-conteudo"></div>
-    </section>
-
-    <!-- EMAILS -->
-    <section class="painel" id="painel-emails">
-      <div id="emails-conteudo"></div>
-    </section>
-
-    <!-- NOTICIAS -->
-    <section class="painel" id="painel-noticias">
-      <div id="noticias-conteudo"></div>
-    </section>
+    <!-- AGENDA / EMAILS / NOTICIAS -->
+    <section class="painel" id="painel-agenda"><div id="agenda-conteudo"></div></section>
+    <section class="painel" id="painel-emails"><div id="emails-conteudo"></div></section>
+    <section class="painel" id="painel-noticias"><div id="noticias-conteudo"></div></section>
 
     <!-- DIGEST -->
     <section class="painel" id="painel-digest">
-      <div style="display:flex;gap:10px;margin-bottom:16px">
-        <button class="btn" id="btn-digest">🌅 GERAR MORNING DIGEST</button>
-      </div>
+      <div style="margin-bottom:16px"><button class="btn" id="btn-digest">🌅 GERAR MORNING DIGEST</button></div>
       <div id="digest-conteudo"><div class="vazio">Clique em <b>GERAR</b> ou diga <b>"Jarvis, bom dia"</b> para o seu briefing.</div></div>
     </section>
   </main>
 </div>
 
-<!-- ═══════════════════ MODAL DE CONFIGURAÇÃO ═══════════════════ -->
-<div class="modal" id="modal-config">
-  <div class="modal-box">
-    <div class="modal-head"><h2>⚙ CONFIGURAÇÕES</h2><button class="fechar" id="cfg-fechar">×</button></div>
-    <div class="cfg-tabs">
-      <button data-cfg="api" class="ativo">Motor</button>
-      <button data-cfg="agendas">Agendas</button>
-      <button data-cfg="emails">E-mails</button>
-      <button data-cfg="noticias">Notícias</button>
-    </div>
-    <div class="modal-body">
-      <!-- MOTOR -->
-      <div class="cfg-sec ativo" id="cfg-api">
-        <label class="campo"><span>Chave da API da Anthropic (fica salva só no seu navegador)</span>
-          <input type="password" id="cfg-apikey" placeholder="sk-ant-..."></label>
-        <label class="campo"><span>Nível de cérebro (modelo)</span></label>
-        <div class="seg" id="cfg-modelo">
-          <button data-m="claude-haiku-4-5">ECONÔMICO<small>haiku-4-5 · centavos/dia</small></button>
-          <button data-m="claude-sonnet-5" class="on">EQUILIBRADO<small>sonnet-5 · padrão</small></button>
-          <button data-m="claude-opus-4-8">MÁXIMO<small>opus-4-8 · o mais afiado</small></button>
-        </div>
-        <label class="toggle" style="margin-top:16px"><input type="checkbox" id="cfg-economia" checked>
-          <span><b>Modo Economia</b> — agenda/notícias/comandos locais sem gastar token; e-mails triados 1x com cache; digest 1x/dia</span></label>
-        <label class="campo" style="margin-top:8px"><span>Cidade para o clima (Open-Meteo, sem chave)</span>
-          <input id="cfg-cidade" placeholder="Porto Alegre"></label>
-        <label class="toggle"><input type="checkbox" id="cfg-tts" checked><span>Ler respostas e digest em voz alta</span></label>
-        <label class="toggle"><input type="checkbox" id="cfg-clima" checked><span>Incluir previsão do tempo no Morning Digest</span></label>
-      </div>
-
-      <!-- AGENDAS -->
-      <div class="cfg-sec" id="cfg-agendas">
-        <div class="ajuda">
-          <b>Como pegar o link secreto (iCal):</b><br>
-          Google Agenda no computador → <b>⚙ Configurações</b> → clique na agenda na lista à esquerda →
-          <b>"Integrar agenda"</b> → copie o <b>"Endereço secreto em formato iCal"</b>.<br>
-          🔒 Este link dá acesso de leitura à sua agenda. Ele fica salvo <b>só no seu navegador</b> e nunca é enviado para a IA.
-        </div>
-        <div id="cfg-agendas-lista"></div>
-        <button class="btn sec mini" id="cfg-add-agenda">+ adicionar agenda</button>
-      </div>
-
-      <!-- EMAILS -->
-      <div class="cfg-sec" id="cfg-emails">
-        <div class="ajuda">
-          <b>Senha de app (16 letras) — nunca a sua senha normal:</b><br>
-          1️⃣ Ative a <b>verificação em 2 etapas</b> da conta (ex.: <code>myaccount.google.com/security</code>).<br>
-          2️⃣ Gere a senha de app: <b>Google</b> → <code>myaccount.google.com/apppasswords</code> · <b>GoDaddy/Office 365</b> → painel de segurança da conta.<br>
-          3️⃣ Cole a senha de 16 letras abaixo.<br>
-          🔒 A senha fica só no seu navegador, viaja apenas até a antena local e o seu provedor. Para a triagem, só remetente + assunto + trecho vão à IA. O Jarvis <b>só LÊ</b>: nunca envia, responde, apaga ou marca nada.
-        </div>
-        <div id="cfg-emails-lista"></div>
-        <button class="btn sec mini" id="cfg-add-email">+ adicionar conta</button>
-      </div>
-
-      <!-- NOTICIAS -->
-      <div class="cfg-sec" id="cfg-noticias">
-        <div class="ajuda">Assuntos do seu radar. Cada um vira uma busca no Google News (grátis, sem chave).</div>
-        <label class="campo"><span>Assuntos (um por linha)</span>
-          <textarea id="cfg-noticias-assuntos" rows="6"></textarea></label>
-        <label class="campo"><span>Manchetes por assunto</span>
-          <input type="number" id="cfg-noticias-qtd" min="1" max="15" value="5"></label>
-        <div class="linha" style="display:flex;gap:10px">
-          <label class="campo" style="flex:1"><span>Idioma (hl)</span><input id="cfg-noticias-hl" value="pt-BR"></label>
-          <label class="campo" style="flex:1"><span>Região (gl)</span><input id="cfg-noticias-gl" value="BR"></label>
-        </div>
-      </div>
-    </div>
-    <div class="modal-foot"><button class="btn" id="cfg-salvar">SALVAR</button><button class="btn sec" id="cfg-cancelar">Fechar</button></div>
+<!-- MODAL CONFIG -->
+<div class="modal" id="modal-config"><div class="modal-box">
+  <div class="modal-head"><h2>⚙ CONFIGURAÇÕES</h2><button class="fechar" id="cfg-fechar">×</button></div>
+  <div class="cfg-tabs">
+    <button data-cfg="api" class="ativo">Motor</button>
+    <button data-cfg="agendas">Agendas</button>
+    <button data-cfg="emails">E-mails</button>
+    <button data-cfg="noticias">Notícias</button>
   </div>
-</div>
+  <div class="modal-body">
+    <div class="cfg-sec ativo" id="cfg-api">
+      <label class="campo"><span>Nível de cérebro (modelo)</span></label>
+      <div class="seg" id="cfg-modelo">
+        <button data-m="claude-haiku-4-5">ECONÔMICO<small>haiku-4-5 · centavos/dia</small></button>
+        <button data-m="claude-sonnet-5" class="on">EQUILIBRADO<small>sonnet-5 · padrão</small></button>
+        <button data-m="claude-opus-4-8">MÁXIMO<small>opus-4-8 · o mais afiado</small></button>
+      </div>
+      <label class="toggle" style="margin-top:16px"><input type="checkbox" id="cfg-economia" checked>
+        <span><b>Modo Economia</b> — agenda/notícias/comandos locais sem gastar token; e-mails triados 1x com cache; digest 1x/dia</span></label>
+      <label class="campo" style="margin-top:8px"><span>Cidade para o clima (Open-Meteo, sem chave)</span><input id="cfg-cidade" placeholder="Porto Alegre"></label>
+      <label class="toggle"><input type="checkbox" id="cfg-tts" checked><span>Ler respostas e digest em voz alta</span></label>
+      <label class="toggle"><input type="checkbox" id="cfg-clima" checked><span>Incluir previsão do tempo no Morning Digest</span></label>
+    </div>
+    <div class="cfg-sec" id="cfg-agendas">
+      <div class="ajuda"><b>Como pegar o link secreto (iCal):</b><br>Google Agenda no computador → <b>⚙ Configurações</b> → clique na agenda à esquerda → <b>"Integrar agenda"</b> → copie o <b>"Endereço secreto em formato iCal"</b>.<br>🔒 Este link fica salvo <b>só no seu navegador</b> e nunca é enviado para a IA.</div>
+      <div id="cfg-agendas-lista"></div>
+      <button class="btn sec mini" id="cfg-add-agenda">+ adicionar agenda</button>
+    </div>
+    <div class="cfg-sec" id="cfg-emails">
+      <div class="ajuda"><b>Senha de app (16 letras) — nunca a senha normal:</b><br>1️⃣ Ative a <b>verificação em 2 etapas</b> da conta.<br>2️⃣ Gere a senha de app (<b>Google</b>: <code>myaccount.google.com/apppasswords</code> · <b>GoDaddy/Office 365</b>: painel de segurança).<br>3️⃣ Cole a senha de 16 letras abaixo.<br>🔒 Fica só no seu navegador, viaja apenas até a antena local e o seu provedor. Para a triagem, só remetente + assunto + trecho vão à IA. O Jarvis <b>só LÊ</b>: nunca envia, responde, apaga ou marca nada.</div>
+      <div id="cfg-emails-lista"></div>
+      <button class="btn sec mini" id="cfg-add-email">+ adicionar conta</button>
+    </div>
+    <div class="cfg-sec" id="cfg-noticias">
+      <div class="ajuda">Assuntos do seu radar. Cada um vira uma busca no Google News (grátis, sem chave).</div>
+      <label class="campo"><span>Assuntos (um por linha)</span><textarea id="cfg-noticias-assuntos" rows="6"></textarea></label>
+      <label class="campo"><span>Manchetes por assunto</span><input type="number" id="cfg-noticias-qtd" min="1" max="15" value="5"></label>
+      <div style="display:flex;gap:10px">
+        <label class="campo" style="flex:1"><span>Idioma (hl)</span><input id="cfg-noticias-hl" value="pt-BR"></label>
+        <label class="campo" style="flex:1"><span>Região (gl)</span><input id="cfg-noticias-gl" value="BR"></label>
+      </div>
+    </div>
+  </div>
+  <div class="modal-foot"><button class="btn" id="cfg-salvar">SALVAR</button><button class="btn sec" id="cfg-cancelar">Fechar</button></div>
+</div></div>
+
+<!-- MODAL EDITOR DE NOTA -->
+<div class="modal" id="modal-nota"><div class="modal-box" style="width:min(480px,100%)">
+  <div class="modal-head"><h2 id="nota-titulo-modal">NOTA</h2><button class="fechar" id="nota-fechar">×</button></div>
+  <div class="modal-body">
+    <label class="campo"><span>Título</span><input id="nota-title"></label>
+    <label class="campo"><span>Área</span><select id="nota-area"></select></label>
+    <label class="campo"><span>Conteúdo</span><textarea id="nota-body" rows="4"></textarea></label>
+  </div>
+  <div class="modal-foot"><button class="btn" id="nota-salvar">SALVAR</button><button class="btn sec" id="nota-excluir">Excluir</button></div>
+</div></div>
 
 <div class="toast" id="toast"></div>
 
 <script>
 /* ══════════════════════════════════════════════════════════════════════════
-   J.A.R.V.I.S. — núcleo + Second Brain + Agenda + E-mails + Notícias + Digest
-   Tudo em JS puro. A chave da API e todas as memórias ficam no localStorage.
+   J.A.R.V.I.S. — Parte 1 (boot, voz, cérebro, Second Brain com grafo neural)
+   + Parte 2 (Agenda, E-mails, Notícias, Morning Digest via antena local)
+   Arquivo único · JS puro · a chave e as notas ficam no localStorage.
    ══════════════════════════════════════════════════════════════════════════ */
-const ANTENA = 'http://127.0.0.1:4242';
-const USUARIO = 'Chefe';
-const WAKE = 'jarvis';
 
-/* ── Persistência ────────────────────────────────────────────────────── */
+/* ── CONFIG (respostas da entrevista embutidas) ─────────────────────── */
+const CONFIG = {
+  name:'Jarvis', address:'Chefe', themeColor:'#28e0ff', persona:'formal britânico (mordomo)',
+  wakeWord:'jarvis', voiceGender:'masculina', model:'claude-sonnet-5',
+  economia:true, tts:true, clima:true, cidade:'Porto Alegre',
+  emailsIntervalo:15, noticiasIntervalo:30,
+};
+
+/* ── ÁREAS (cores fixas) ────────────────────────────────────────────── */
+const AREA = {
+  meta:{label:'Você',color:'#8a90a6'},
+  metas:{label:'Metas',color:'#fbbf24'},
+  trabalho:{label:'Carreira',color:'#ff5547'},
+  projetos:{label:'Projetos',color:'#8b7cff'},
+  financas:{label:'Finanças',color:'#f7931a'},
+  aprendizado:{label:'Aprendizado',color:'#2dd4ff'},
+  saude:{label:'Saúde',color:'#10b981'},
+  relacoes:{label:'Relações',color:'#ec4899'},
+};
+
+/* ── NOTAS iniciais (Second Brain do Chefe) ─────────────────────────── */
+const NOTES_INICIAIS = [
+  {id:'n1', area:'meta',        title:'César',            body:'Cesar Franceschi, 60 anos, engenheiro mecânico, mora em Porto Alegre. Diretor comercial, aficionado por IA e desenvolvedor Claude.'},
+  {id:'n2', area:'metas',       title:'Curto Prazo',      body:'Comprar apartamento, vender soluções de dashboard e estabilizar economias com ganho de R$30k/mês.'},
+  {id:'n3', area:'metas',       title:'Longo Prazo',      body:'Quitar o apartamento e comprar uma casa na praia.'},
+  {id:'n4', area:'trabalho',    title:'Carreira',         body:'Buscar independência financeira e tornar-se Diretor da Brand In Brasil.'},
+  {id:'n5', area:'projetos',    title:'Guardian RPM',     body:'Monitoramento remoto de pacientes (RPM) da Guardian Health.'},
+  {id:'n6', area:'projetos',    title:'Guardian Care',    body:'Gestão do cuidado crônico (CCM) da Guardian Health.'},
+  {id:'n7', area:'projetos',    title:'Renovação de Receitas', body:'Solução de renovação de receitas médicas.'},
+  {id:'n8', area:'projetos',    title:'Gestão de Farmácias',   body:'Projeto de gestão de farmácias.'},
+  {id:'n9', area:'projetos',    title:'Dashboards',       body:'Soluções de dashboards de BI para vender.'},
+  {id:'n10',area:'projetos',    title:'Solvi',            body:'Projeto Solvi.'},
+  {id:'n11',area:'projetos',    title:'Orkestria',        body:'Projeto Orkestria.'},
+  {id:'n12',area:'financas',    title:'Finanças',         body:'Ganhar R$30k/mês, faturamento da Guardian de R$500k mensais e planejar a aposentadoria.'},
+  {id:'n13',area:'aprendizado', title:'Aprendizado',      body:'Estudar AI Agents e Claude Code Advanced.'},
+  {id:'n14',area:'saude',       title:'Saúde',            body:'Praticar esportes, melhorar pressão e colesterol.'},
+  {id:'n15',area:'relacoes',    title:'Relações',         body:'Curtir a família e os amigos.'},
+];
+const REL = [
+  ['n1','n2'],['n1','n3'],['n1','n4'],['n1','n12'],['n1','n13'],['n1','n14'],['n1','n15'],
+  ['n2','n4'],['n2','n9'],['n2','n12'],['n2','n5'],['n3','n12'],
+  ['n4','n12'],['n5','n6'],['n5','n12'],['n5','n13'],['n6','n12'],
+  ['n7','n8'],['n7','n5'],['n9','n13'],['n9','n2'],['n10','n9'],['n11','n9'],['n12','n2'],
+];
+
+/* ── Persistência ───────────────────────────────────────────────────── */
 const LS = {
   get:(k,def)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):def;}catch(e){return def;}},
   set:(k,v)=>localStorage.setItem(k,JSON.stringify(v)),
 };
-const CONFIG = LS.get('jarvis_config',{
-  model:'claude-sonnet-5', economia:true, tts:true, clima:true, cidade:'Porto Alegre',
-  emailsIntervalo:15, noticiasIntervalo:30,
-});
-let API_KEY = LS.get('jarvis_apikey','');
+let API_KEY = localStorage.getItem('anthropic_key') || '';
+let NOTES   = LS.get('jarvis_notes', null) || NOTES_INICIAIS.slice();
+Object.assign(CONFIG, LS.get('jarvis_config', {}));
 let CALENDARS = LS.get('jarvis_calendars', defaultCalendars());
 let EMAILS_CFG = LS.get('jarvis_emails', defaultEmails());
 let NEWS_CFG = LS.get('jarvis_news', {assuntos:['Tecnologia','IA','Claude','ChatGPT','Porto Alegre','Notícias','Culinária','Restaurantes'],qtd:5,hl:'pt-BR',gl:'BR'});
-let BRAIN = LS.get('jarvis_brain', [{tipo:'meta',texto:'Lançar o Guardian Health'}]);
-let TRIAGE = LS.get('jarvis_email_triage', {});   // {msgId:{balde,resumo}}
-let NEWS_CACHE = LS.get('jarvis_news_cache', {}); // {assunto:{ts,itens}}
+let TRIAGE = LS.get('jarvis_email_triage', {});
+let NEWS_CACHE = LS.get('jarvis_news_cache', {});
+let MENSAGENS = [];
 
-function defaultCalendars(){
-  const cores=['#28e0ff','#7ad3a0','#ffce54','#ff8ac4'];
-  return [1,2,3,4].map((n,i)=>({nome:'Agenda '+n,cor:cores[i%cores.length],url:''}));
-}
+function defaultCalendars(){const c=['#28e0ff','#7ad3a0','#ffce54','#ff8ac4'];return [1,2,3,4].map((n,i)=>({nome:'Agenda '+n,cor:c[i%c.length],url:''}));}
 function defaultEmails(){
-  const contas=[
-    ['cesar.ricardo.franceschi@gmail.com','imap.gmail.com','Gmail Principal'],
-    ['franceschi1966@gmail.com','imap.gmail.com','Gmail 1966'],
-    ['cesar.franceschi@startaideia.com.br','imap.gmail.com','Starta Ideia'],
-    ['cesar.tity@gmail.com','imap.gmail.com','Gmail Tity'],
-    ['cesar.franceschi@guardian.health','imap.secureserver.net','Guardian'],
-    ['info@guardian.health','imap.secureserver.net','Guardian Info'],
-    ['meet@guardian.health','imap.secureserver.net','Guardian Meet'],
-    ['ti@guardian.health','imap.secureserver.net','Guardian TI'],
-    ['comercial@guardian.health','imap.secureserver.net','Guardian Comercial'],
-    ['cesarfranceschi@outlook.com','outlook.office365.com','Outlook 1'],
-    ['cesar.ricardo.franceschi@outlook.com','outlook.office365.com','Outlook 2'],
-    ['cefranceschi@brandingroup.com.br','outlook.office365.com','Branding Group'],
-    ['lock24hrs@pmlock.mx','mail.pmlock.mx','PMLock'],
-  ];
+  const contas=[['cesar.ricardo.franceschi@gmail.com','imap.gmail.com','Gmail Principal'],['franceschi1966@gmail.com','imap.gmail.com','Gmail 1966'],['cesar.franceschi@startaideia.com.br','imap.gmail.com','Starta Ideia'],['cesar.tity@gmail.com','imap.gmail.com','Gmail Tity'],['cesar.franceschi@guardian.health','imap.secureserver.net','Guardian'],['info@guardian.health','imap.secureserver.net','Guardian Info'],['meet@guardian.health','imap.secureserver.net','Guardian Meet'],['ti@guardian.health','imap.secureserver.net','Guardian TI'],['comercial@guardian.health','imap.secureserver.net','Guardian Comercial'],['cesarfranceschi@outlook.com','outlook.office365.com','Outlook 1'],['cesar.ricardo.franceschi@outlook.com','outlook.office365.com','Outlook 2'],['cefranceschi@brandingroup.com.br','outlook.office365.com','Branding Group'],['lock24hrs@pmlock.mx','mail.pmlock.mx','PMLock']];
   const cores=['#28e0ff','#7ad3a0','#ffce54','#ff8ac4','#a78bfa','#f97316','#22d3ee','#4ade80','#facc15','#60a5fa','#818cf8','#fb7185','#34d399'];
   return contas.map((c,i)=>({email:c[0],host:c[1],porta:993,apelido:c[2],cor:cores[i%cores.length],senha:''}));
 }
-function salvarConfig(){LS.set('jarvis_config',CONFIG);LS.set('jarvis_apikey',API_KEY);LS.set('jarvis_calendars',CALENDARS);LS.set('jarvis_emails',EMAILS_CFG);LS.set('jarvis_news',NEWS_CFG);}
+function salvarConfig(){LS.set('jarvis_config',CONFIG);localStorage.setItem('anthropic_key',API_KEY);LS.set('jarvis_calendars',CALENDARS);LS.set('jarvis_emails',EMAILS_CFG);LS.set('jarvis_news',NEWS_CFG);}
+function salvarNotas(){LS.set('jarvis_notes',NOTES);}
 
-/* ── Elementos ───────────────────────────────────────────────────────── */
-const $ = s=>document.querySelector(s);
-const $$ = s=>document.querySelectorAll(s);
-const reator = $('#reator');
-const chatLog = $('#chat-log');
+/* ── Atalhos DOM ────────────────────────────────────────────────────── */
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+const orb=()=>document.getElementById('orb');
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),3200);}
+function escaparHtml(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function escaparAttr(s){return String(s==null?'':s).replace(/"/g,'&quot;');}
+function semAcento(s){return s.normalize('NFD').replace(/[̀-ͯ]/g,'');}
+const ANTENA='http://127.0.0.1:4242';
+const USUARIO=CONFIG.address;
+const WAKE=semAcento(CONFIG.wakeWord.toLowerCase());
 
-/* ── Toast ───────────────────────────────────────────────────────────── */
-let toastT;
-function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),3200);}
+/* ══════════════════════════════════════════════════════════════════════
+   ESTADO DO ORBE
+   ══════════════════════════════════════════════════════════════════════ */
+const ST={ocioso:'EM ESPERA',ouvindo:'OUVINDO…',pensando:'PROCESSANDO…',falando:'FALANDO…'};
+function setEstado(e){
+  const o=orb();if(!o)return;
+  o.className='orb st-'+e;
+  $('#status-linha').textContent=ST[e]||'';
+}
+function setVoce(t){$('#voce-disse').innerHTML='<b>'+USUARIO+':</b> '+escaparHtml(t);}
+function setJarvis(t){$('#jarvis-disse').textContent=t;}
 
-/* ── VOZ (TTS) — reaproveitada por todos os módulos ──────────────────── */
+/* ══════════════════════════════════════════════════════════════════════
+   VOZ — TTS + reconhecimento robusto
+   ══════════════════════════════════════════════════════════════════════ */
 let vozPt=null;
 function carregarVozes(){
   const vs=speechSynthesis.getVoices().filter(v=>/pt/i.test(v.lang));
-  // preferir voz masculina pt-BR
-  vozPt = vs.find(v=>/(luciano|felipe|daniel|male|homem)/i.test(v.name))
-        || vs.find(v=>/pt-BR/i.test(v.lang)) || vs[0] || null;
+  const masc=/(luciano|felipe|daniel|male|homem|ricardo|jo[aã]o|antonio)/i, fem=/(luciana|maria|fernanda|female|mulher|helena|francisca)/i;
+  const pref=CONFIG.voiceGender==='feminina'?fem:masc;
+  vozPt=vs.find(v=>pref.test(v.name))||vs.find(v=>/pt-BR/i.test(v.lang))||vs[0]||null;
 }
-if('speechSynthesis' in window){speechSynthesis.onvoiceschanged=carregarVozes;carregarVozes();}
-function falar(texto){
-  if(!CONFIG.tts||!('speechSynthesis'in window))return;
-  speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(texto.replace(/[*#_`>]/g,''));
-  u.lang='pt-BR';u.rate=1.03;u.pitch=.95;
-  if(vozPt)u.voice=vozPt;
-  u.onstart=()=>reator.classList.add('falando');
-  u.onend=()=>reator.classList.remove('falando');
-  speechSynthesis.speak(u);
-}
+if('speechSynthesis'in window){speechSynthesis.onvoiceschanged=carregarVozes;carregarVozes();}
+function limparFala(t){return String(t).replace(/\[\[SAVE:[\s\S]*?\]\]/g,'').replace(/[*_#`>~|]/g,'').replace(/\s+/g,' ').trim();}
 
-/* ── VOZ (reconhecimento) + wake word ────────────────────────────────── */
-let recon=null, ouvindoContinuo=false, aguardandoComando=false;
-const SR = window.SpeechRecognition||window.webkitSpeechRecognition;
+let ouvindo=false, busy=false, aguardandoComando=false;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let recon=null;
 if(SR){
   recon=new SR();recon.lang='pt-BR';recon.continuous=true;recon.interimResults=false;
   recon.onresult=(e)=>{
+    if(busy||speechSynthesis.speaking)return;  // ENQUANTO pensa/fala, ignora (não se ouve)
     const txt=e.results[e.results.length-1][0].transcript.trim();
-    const low=txt.toLowerCase();
-    if(aguardandoComando){
-      aguardandoComando=false;reator.classList.remove('ouvindo');
-      processarEntrada(txt);
-    } else if(low.includes(WAKE)){
-      const resto=low.split(WAKE)[1]?.trim();
-      if(resto&&resto.length>2){ processarEntrada(resto); }
-      else { aguardandoComando=true; reator.classList.add('ouvindo'); falar('Sim, '+USUARIO+'?'); }
+    if(!txt)return;
+    const low=semAcento(txt.toLowerCase());
+    if(aguardandoComando){aguardandoComando=false;processarEntrada(txt);return;}
+    if(low.includes(WAKE)){
+      const resto=txt.replace(new RegExp(CONFIG.wakeWord,'i'),'').replace(/^[\s,.:!]+/,'').trim();
+      if(resto.length>2)processarEntrada(resto);
+      else jarvisFala('Sim, '+USUARIO+'?',true);
     }
   };
-  recon.onend=()=>{if(ouvindoContinuo){try{recon.start();}catch(e){}}};
-  recon.onerror=()=>{};
+  recon.onend=()=>{ if(ouvindo&&!busy){try{recon.start();}catch(e){}} };
+  recon.onerror=(e)=>{ if(e.error==='not-allowed'){toast('Microfone bloqueado. Autorize o microfone no navegador.');setJarvis('Preciso de permissão do microfone, '+USUARIO+'.');} };
 }
-function toggleMic(){
-  if(!SR){toast('Seu navegador não suporta reconhecimento de voz. Use o Chrome.');return;}
-  ouvindoContinuo=!ouvindoContinuo;
-  const b=$('#btn-mic');
-  if(ouvindoContinuo){try{recon.start();}catch(e){}b.classList.add('ativo');toast('Escutando… diga "Jarvis"');}
-  else{ouvindoContinuo=false;aguardandoComando=false;try{recon.stop();}catch(e){}b.classList.remove('ativo');reator.classList.remove('ouvindo');}
-}
+function iniciarEscuta(){ if(!recon)return; ouvindo=true; try{recon.start();}catch(e){} $('#btn-mic').classList.add('ativo'); if(!busy)setEstado('ouvindo'); }
+function pararEscuta(){ ouvindo=false; aguardandoComando=false; try{recon&&recon.stop();}catch(e){} $('#btn-mic').classList.remove('ativo'); setEstado('ocioso'); }
+function toggleMic(){ if(!SR){toast('Seu navegador não suporta voz. Use o Chrome.');return;} ouvindo?pararEscuta():iniciarEscuta(); }
 
-/* ── CHAT UI ─────────────────────────────────────────────────────────── */
-function addMsg(texto,quem){
-  const d=document.createElement('div');d.className='msg '+quem;
-  if(quem==='jarvis'){d.innerHTML='<div class="quem">Jarvis</div>'+escaparHtml(texto);}
-  else d.textContent=texto;
-  chatLog.appendChild(d);chatLog.scrollTop=chatLog.scrollHeight;
-  return d;
+/* fala e resolve quando o TTS termina (mantém busy durante a fala) */
+function falar(texto){
+  return new Promise(resolve=>{
+    setEstado('falando');
+    if(!CONFIG.tts||!('speechSynthesis'in window)){resolve();return;}
+    try{speechSynthesis.cancel();}catch(e){}
+    const u=new SpeechSynthesisUtterance(limparFala(texto));
+    u.lang='pt-BR';u.rate=1.03;u.pitch=.95;if(vozPt)u.voice=vozPt;
+    u.onend=()=>resolve();u.onerror=()=>resolve();
+    speechSynthesis.speak(u);
+  });
 }
-function escaparHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');}
-function responder(texto,{falarTb=true}={}){addMsg(texto,'jarvis');if(falarTb)falar(texto);}
+async function dizer(texto){ addMsg(texto,'jarvis'); setJarvis(texto); await falar(texto); }
+/* fala avulsa (saudação, "sim chefe") controlando busy */
+async function jarvisFala(texto,mostrarComando){
+  busy=true; if(mostrarComando){aguardandoComando=true;} try{recon&&recon.stop();}catch(e){}
+  await dizer(texto);
+  busy=false;
+  if(ouvindo){ setEstado(mostrarComando?'ouvindo':'ouvindo'); try{recon.start();}catch(e){} }
+  else setEstado('ocioso');
+}
 
 /* ══════════════════════════════════════════════════════════════════════
-   ROTEADOR DE COMANDOS — envelopa o fluxo da API.
-   1º tenta resolver LOCALMENTE (agenda/e-mails/notícias/digest) sem gastar token.
-   Se não for comando local, cai no fluxo normal da API (com contexto compacto).
+   CHAT / entrada
    ══════════════════════════════════════════════════════════════════════ */
+function addMsg(texto,quem){
+  const log=$('#chat-log');const d=document.createElement('div');d.className='msg '+quem;d.textContent=texto;
+  log.appendChild(d);log.scrollTop=log.scrollHeight;return d;
+}
 async function processarEntrada(texto){
-  addMsg(texto,'user');
-  const resolvidoLocal = await tentarComandoLocal(texto);
-  if(resolvidoLocal) return;
-  await chamarAPI(texto);   // fluxo "Parte 1"
+  addMsg(texto,'user');setVoce(texto);
+  busy=true;setEstado('pensando');try{recon&&recon.stop();}catch(e){}
+  try{
+    const local=await tentarComandoLocal(texto);
+    if(!local)await chamarAPI(texto);
+  }catch(e){ await dizer('Tive um problema, '+USUARIO+': '+e.message); }
+  busy=false;
+  if(ouvindo){setEstado('ouvindo');try{recon.start();}catch(e){}}else setEstado('ocioso');
 }
 
+/* ── comandos locais (sem gastar token) ─────────────────────────────── */
 async function tentarComandoLocal(texto){
-  const t=texto.toLowerCase().trim();
-  const tem=(...ks)=>ks.some(k=>t.includes(k));
-
-  if(tem('bom dia')){ irPara('digest'); await gerarDigest(); return true; }
-
-  if(tem('próximo compromisso','proximo compromisso','próxima reunião','proxima reuniao','próximo evento','proximo evento')){
-    irPara('agenda'); await carregarAgenda();
-    const prox=proximoEvento();
-    if(prox){const q=faltaPara(prox.inicio);responder('Seu próximo compromisso é '+prox.titulo+(prox.diaTodo?' (dia todo)':' às '+fmtHora(prox.inicio))+', '+q+'.');}
-    else responder('Não há próximos compromissos na sua janela de agenda, '+USUARIO+'.');
+  const t=semAcento(texto.toLowerCase()).trim();
+  const tem=(...ks)=>ks.some(k=>t.includes(semAcento(k)));
+  if(tem('bom dia')){irPara('digest');await gerarDigest(false);return true;}
+  if(tem('proximo compromisso','proxima reuniao','proximo evento','proxima reunião')){
+    irPara('agenda');await carregarAgenda();const p=proximoEvento();
+    if(p)await dizer('Seu próximo compromisso é '+p.titulo+(p.diaTodo?' (dia todo)':' às '+fmtHora(p.inicio))+', '+faltaPara(p.inicio)+'.');
+    else await dizer('Não há próximos compromissos na sua janela de agenda, '+USUARIO+'.');
     return true;
   }
-  if(tem('agenda da semana','minha semana','semana')){
-    irPara('agenda'); await carregarAgenda(); falarSemana(); return true;
-  }
-  if(tem('minha agenda','o que eu tenho hoje','agenda de hoje','compromissos de hoje','meus compromissos')){
-    irPara('agenda'); await carregarAgenda(); falarHoje(); return true;
-  }
-  if(tem('atualizar e-mails','atualizar emails','atualiza os e-mails','atualiza os emails')){
-    irPara('emails'); await carregarEmails(true); return true;
-  }
-  if(tem('atualizar notícias','atualizar noticias','atualiza as notícias','atualiza as noticias')){
-    irPara('noticias'); await carregarNoticias(true); return true;
-  }
-  if(tem('tem e-mail importante','tem email importante','e-mail importante','email importante','algo importante')){
-    irPara('emails'); await carregarEmails(); falarAcao(); return true;
-  }
-  if(tem('meus e-mails','meus emails','meus e mails','ver e-mails','ver emails','caixa de entrada')){
-    irPara('emails'); await carregarEmails(); falarEmails(); return true;
-  }
-  // "notícias de X" antes de "notícias" genérico
-  const mNot=t.match(/not[ií]cias?\s+(?:de|sobre|do|da)\s+(.+)/);
-  if(mNot){
-    irPara('noticias'); await carregarNoticias();
-    falarNoticiasAssunto(mNot[1].trim()); return true;
-  }
-  if(tem('notícias','noticias','manchetes')){
-    irPara('noticias'); await carregarNoticias(); falarNoticias(); return true;
-  }
+  if(tem('agenda da semana','minha semana')){irPara('agenda');await carregarAgenda();await falarSemana();return true;}
+  if(tem('minha agenda','o que eu tenho hoje','agenda de hoje','compromissos de hoje')){irPara('agenda');await carregarAgenda();await falarHoje();return true;}
+  if(tem('atualizar e-mails','atualizar emails','atualiza os e-mails','atualiza os emails')){irPara('emails');await carregarEmails(true);await dizer('E-mails atualizados, '+USUARIO+'.');return true;}
+  if(tem('atualizar noticias','atualizar notícias','atualiza as noticias')){irPara('noticias');await carregarNoticias(true);await dizer('Notícias atualizadas, '+USUARIO+'.');return true;}
+  if(tem('tem e-mail importante','tem email importante','email importante','e-mail importante')){irPara('emails');await carregarEmails();await falarAcao();return true;}
+  if(tem('meus e-mails','meus emails','ver e-mails','ver emails','caixa de entrada')){irPara('emails');await carregarEmails();await falarEmails();return true;}
+  const mNot=t.match(/noticias?\s+(?:de|sobre|do|da)\s+(.+)/);
+  if(mNot){irPara('noticias');await carregarNoticias();await falarNoticiasAssunto(mNot[1].trim());return true;}
+  if(tem('noticias','notícias','manchetes')){irPara('noticias');await carregarNoticias();await falarNoticias();return true;}
   return false;
 }
 
 /* ══════════════════════════════════════════════════════════════════════
-   API DA ANTHROPIC — fluxo normal (envelopado com contexto compacto)
+   CÉREBRO — API da Anthropic
    ══════════════════════════════════════════════════════════════════════ */
+function secondBrainTexto(){
+  const grupos={};NOTES.forEach(n=>{(grupos[n.area]=grupos[n.area]||[]).push(n);});
+  let s='';
+  for(const a in grupos){const lbl=((AREA[a]||{}).label||a).toUpperCase();s+='\n['+lbl+']\n'+grupos[a].map(n=>'- '+n.title+': '+n.body).join('\n');}
+  return s;
+}
 function buildSystemPromptBase(){
-  const metas=BRAIN.filter(b=>b.tipo==='meta').map(b=>b.texto);
-  const notas=BRAIN.filter(b=>b.tipo!=='meta').map(b=>b.texto);
-  return `Você é o JARVIS, assistente pessoal do ${USUARIO}, no estilo do assistente do Homem de Ferro: formal, elegante, eficiente e com um humor britânico sutil. Fale sempre em português do Brasil, chamando-o de "${USUARIO}". Respostas curtas e diretas, como um mordomo de elite.
+  return `Você é o ${CONFIG.name}, assistente pessoal do ${USUARIO}. Personalidade: ${CONFIG.persona} — elegante, eficiente e com humor britânico sutil, como o mordomo do Homem de Ferro. Fale SEMPRE em português do Brasil e trate-o por "${USUARIO}". Respostas curtas (2 a 4 frases), naturais para serem faladas, sem emojis e sem markdown.
 
-Você tem um SECOND BRAIN (memória viva do ${USUARIO}).
-Metas atuais: ${metas.join(' · ')||'(nenhuma)'}
-Notas: ${notas.slice(0,8).join(' · ')||'(nenhuma)'}
+Você conhece profundamente o ${USUARIO} através do SECOND BRAIN abaixo. Use esse contexto para personalizar TODAS as respostas.
+=== SECOND BRAIN ===${secondBrainTexto()}
+=== FIM ===
 
-Você agora também controla módulos de AGENDA, E-MAILS, NOTÍCIAS e um MORNING DIGEST. Quando perguntarem "o que você sabe fazer?", cite: ler a agenda (todas mescladas), triar e-mails em AÇÃO/INFO/RUÍDO, trazer notícias por assunto e dar o briefing da manhã ("bom dia"). Comandos de voz: "minha agenda", "próximo compromisso", "meus e-mails", "tem e-mail importante?", "notícias de X", "bom dia".`;
+Você também controla módulos de AGENDA, E-MAILS, NOTÍCIAS e um MORNING DIGEST. Se perguntarem "o que você sabe fazer?", cite: ler a agenda (todas mescladas), triar e-mails em AÇÃO/INFO/RUÍDO, trazer notícias por assunto e dar o briefing da manhã ("bom dia"). Comandos de voz: "minha agenda", "próximo compromisso", "meus e-mails", "tem e-mail importante?", "notícias de X", "bom dia".
+
+MEMÓRIA VIVA: se o ${USUARIO} revelar algo novo e duradouro sobre a vida dele, TERMINE a resposta com uma linha no formato EXATO [[SAVE:area|titulo|texto]] onde area ∈ metas, trabalho, projetos, financas, aprendizado, saude, relacoes, meta. Se já existir uma nota com esse título, ela é atualizada; senão nasce uma nova. Inclua apenas quando houver algo realmente novo.`;
 }
 function buildSystemPrompt(){
-  // ENVELOPE: base + agenda de hoje compacta + contagem de e-mails de ação
   let extra='\n\n[CONTEXTO EM TEMPO REAL]';
   const hoje=eventosHoje();
-  if(hoje.length){
-    extra+='\nAgenda de hoje: '+hoje.slice(0,8).map(e=>(e.diaTodo?'dia todo':fmtHora(e.inicio))+' '+e.titulo).join(' · ');
-  } else extra+='\nAgenda de hoje: sem compromissos.';
+  extra+=hoje.length?'\nAgenda de hoje: '+hoje.slice(0,8).map(e=>(e.diaTodo?'dia todo':fmtHora(e.inicio))+' '+e.titulo).join(' · '):'\nAgenda de hoje: sem compromissos.';
   extra+='\nE-mails pedindo ação: '+contarAcao();
   return buildSystemPromptBase()+extra;
 }
 async function chamarAPI(texto){
-  if(!API_KEY){responder('Preciso da chave da API para pensar, '+USUARIO+'. Abra o ⚙ e cole sua chave da Anthropic.');return;}
-  const pensando=addMsg('…','jarvis');reator.classList.add('falando');
+  if(!API_KEY){await dizer('Preciso da chave da API para pensar, '+USUARIO+'. Cole sua chave da Anthropic no campo acima.');return;}
+  MENSAGENS.push({role:'user',content:texto});
+  if(MENSAGENS.length>20)MENSAGENS=MENSAGENS.slice(-20);
+  let res;
   try{
-    const r=await fetch('https://api.anthropic.com/v1/messages',{
-      method:'POST',
-      headers:{'content-type':'application/json','x-api-key':API_KEY,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
-      body:JSON.stringify({model:CONFIG.model,max_tokens:1024,system:buildSystemPrompt(),messages:[{role:'user',content:texto}]}),
-    });
-    const j=await r.json();
-    reator.classList.remove('falando');
-    if(j.error){pensando.innerHTML='<div class="quem">Jarvis</div>'+escaparHtml('Houve um erro na API: '+j.error.message);return;}
-    const resp=(j.content&&j.content[0]&&j.content[0].text)||'Sem resposta.';
-    pensando.innerHTML='<div class="quem">Jarvis</div>'+escaparHtml(resp);
-    aprenderDaConversa(texto,resp);
-    falar(resp);
-  }catch(e){reator.classList.remove('falando');pensando.innerHTML='<div class="quem">Jarvis</div>'+escaparHtml('Não consegui alcançar a API: '+e.message);}
+    res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',
+      headers:{'x-api-key':API_KEY,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true','content-type':'application/json'},
+      body:JSON.stringify({model:CONFIG.model,max_tokens:400,system:buildSystemPrompt(),messages:MENSAGENS})});
+  }catch(e){ await dizer('Não consegui me conectar à API, '+USUARIO+'. Verifique sua internet.'); return; }
+  if(!res.ok){ let msg='';try{msg=(await res.json()).error?.message||'';}catch(e){} await dizer('Houve um erro na API'+(msg?': '+msg:'. Confira sua chave.')); return; }
+  const data=await res.json();
+  let resp=(data.content&&data.content[0]&&data.content[0].text)||'';
+  if(!resp){await dizer('Fiquei sem palavras, '+USUARIO+'. Pode repetir?');return;}
+  // MEMÓRIA VIVA
+  const re=/\[\[SAVE:([a-z_]+)\|([^|]+)\|([\s\S]+?)\]\]/g;
+  let m,idsPiscar=[];
+  while((m=re.exec(resp))){idsPiscar.push(salvarNotaViva(m[1].trim(),m[2].trim(),m[3].trim()));}
+  const limpo=resp.replace(re,'').trim()||'Anotado, '+USUARIO+'.';
+  MENSAGENS.push({role:'assistant',content:resp});
+  await dizer(limpo);
+  if(idsPiscar.length){renderGrafo();idsPiscar.forEach(piscarNo);}
 }
-function aprenderDaConversa(pergunta){
-  const m=pergunta.toLowerCase().match(/(?:minha meta é|meta:|quero|preciso)\s+(.{6,80})/);
-  if(m){BRAIN.push({tipo:'meta',texto:m[1].trim()});LS.set('jarvis_brain',BRAIN);renderBrain();}
+function salvarNotaViva(area,title,body){
+  if(!AREA[area])area='meta';
+  const existe=NOTES.find(n=>n.title.toLowerCase()===title.toLowerCase());
+  let id;
+  if(existe){existe.body=body;existe.area=area;id=existe.id;}
+  else{id='n'+Date.now().toString(36);NOTES.push({id,area,title,body});REL.push([id,'n1']);const meta=NOTES.find(n=>n.area==='metas');if(meta)REL.push([id,meta.id]);}
+  salvarNotas();atualizarBrainCont();
+  return id;
 }
 
 /* ══════════════════════════════════════════════════════════════════════
-   ANTENA — status
+   SECOND BRAIN — grafo neural (SVG injetado via innerHTML de uma DIV)
+   ══════════════════════════════════════════════════════════════════════ */
+const VBW=1000,VBH=560,CX=500,CY=275;
+let POS={}, EDGES=[], PULSOS=[], rafGrafo=null;
+function layout(){
+  POS={};const rx=380,ry=205,N=NOTES.length||1;
+  NOTES.forEach((n,i)=>{const ang=-Math.PI/2+(i/N)*Math.PI*2;POS[n.id]={x:CX+Math.cos(ang)*rx,y:CY+Math.sin(ang)*ry};});
+}
+function grau(id){let g=0;REL.forEach(p=>{if(p[0]===id||p[1]===id)g++;});return g;}
+function bez(A,C,B,t){const u=1-t;return{x:u*u*A.x+2*u*t*C.x+t*t*B.x,y:u*u*A.y+2*u*t*C.y+t*t*B.y};}
+function renderGrafo(){
+  layout();EDGES=[];
+  let defs='<defs>'
+    +'<linearGradient id="gAresta" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b7cff"/><stop offset="1" stop-color="#28e0ff"/></linearGradient>'
+    +'<radialGradient id="gCore"><stop offset="0" stop-color="#fff"/><stop offset="45%" stop-color="#8b7cff"/><stop offset="100%" stop-color="#3b1d8f"/></radialGradient>'
+    +'<filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
+    +'</defs>';
+  let raios='',arestas='',nos='';
+  const centro={x:CX,y:CY};
+  // raios núcleo → nó
+  NOTES.forEach(n=>{const p=POS[n.id];const cor=(AREA[n.area]||{}).color||'#28e0ff';
+    raios+='<line x1="'+CX+'" y1="'+CY+'" x2="'+p.x.toFixed(1)+'" y2="'+p.y.toFixed(1)+'" stroke="'+cor+'" stroke-opacity="0.25" stroke-width="1"/>';});
+  // arestas densas (bézier, controle 35% p/ o centro)
+  REL.forEach(([a,b])=>{const A=POS[a],B=POS[b];if(!A||!B)return;
+    const mid={x:(A.x+B.x)/2,y:(A.y+B.y)/2};
+    const C={x:mid.x+0.35*(centro.x-mid.x),y:mid.y+0.35*(centro.y-mid.y)};
+    EDGES.push({A,C,B});
+    arestas+='<path d="M'+A.x.toFixed(1)+' '+A.y.toFixed(1)+' Q'+C.x.toFixed(1)+' '+C.y.toFixed(1)+' '+B.x.toFixed(1)+' '+B.y.toFixed(1)+'" fill="none" stroke="url(#gAresta)" stroke-width="1.4" stroke-opacity="0.5" stroke-dasharray="9 7"><animate attributeName="stroke-dashoffset" from="0" to="-32" dur="2.6s" repeatCount="indefinite"/></path>';});
+  // nós
+  NOTES.forEach(n=>{const p=POS[n.id];const cor=(AREA[n.area]||{}).color||'#28e0ff';const r=13+Math.min(grau(n.id),6)*2.4;
+    const rot=(n.title||'').slice(0,22);
+    nos+='<g data-nid="'+n.id+'" style="cursor:pointer">'
+      +'<circle class="no-anel" cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="'+(r+7)+'" fill="none" stroke="'+cor+'" stroke-opacity="0.4" stroke-width="1.2"><animate attributeName="r" values="'+(r+5)+';'+(r+11)+';'+(r+5)+'" dur="3.4s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values="0.5;0.1;0.5" dur="3.4s" repeatCount="indefinite"/></circle>'
+      +'<circle class="no-corpo" cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="'+r.toFixed(1)+'" fill="'+cor+'" filter="url(#glow)"/>'
+      +'<text x="'+p.x.toFixed(1)+'" y="'+(p.y+r+15).toFixed(1)+'" text-anchor="middle" fill="#cfeffb" font-size="12" font-family="Segoe UI,sans-serif">'+escaparHtml(rot)+'</text></g>';});
+  // núcleo
+  const core='<circle cx="'+CX+'" cy="'+CY+'" r="34" fill="url(#gCore)" filter="url(#glow)"><animate attributeName="r" values="30;37;30" dur="2.6s" repeatCount="indefinite"/></circle>'
+    +'<text x="'+CX+'" y="'+(CY+9)+'" text-anchor="middle" font-size="30">🧠</text>';
+  // pulsos de sinapse
+  let pulsos='';for(let i=0;i<12;i++)pulsos+='<circle id="pulso'+i+'" r="3" fill="#ffffff" opacity="0"/>';
+  const svg='<svg viewBox="0 0 '+VBW+' '+VBH+'" preserveAspectRatio="xMidYMid meet">'+defs+raios+arestas+core+nos+pulsos+'</svg>';
+  const cont=$('#grafo-svg');cont.innerHTML=svg;   // CRÍTICO: innerHTML na DIV, não no <svg>
+  // pulsos
+  PULSOS=[];for(let i=0;i<12;i++)PULSOS.push({el:document.getElementById('pulso'+i),edge:Math.floor(Math.random()*Math.max(EDGES.length,1)),t:Math.random(),v:0.006+Math.random()*0.010});
+  if(rafGrafo)cancelAnimationFrame(rafGrafo);animarPulsos();
+  renderLegenda();atualizarBrainCont();
+}
+function animarPulsos(){
+  if(!EDGES.length){rafGrafo=requestAnimationFrame(animarPulsos);return;}
+  PULSOS.forEach(p=>{
+    p.t+=p.v;if(p.t>=1){p.t=0;p.edge=Math.floor(Math.random()*EDGES.length);}
+    const e=EDGES[p.edge];if(!e||!p.el)return;
+    const pt=bez(e.A,e.C,e.B,p.t);
+    p.el.setAttribute('cx',pt.x.toFixed(1));p.el.setAttribute('cy',pt.y.toFixed(1));
+    p.el.setAttribute('opacity',(Math.sin(p.t*Math.PI)*0.9).toFixed(2));
+  });
+  rafGrafo=requestAnimationFrame(animarPulsos);
+}
+function renderLegenda(){
+  const areas=[...new Set(NOTES.map(n=>n.area))];
+  $('#legenda').innerHTML=areas.map(a=>'<span class="it"><i style="background:'+((AREA[a]||{}).color||'#28e0ff')+'"></i>'+escaparHtml((AREA[a]||{}).label||a)+'</span>').join('')
+    +'<span class="ok">✓ contexto injetado em todos os comandos do '+CONFIG.name+'</span>';
+}
+function atualizarBrainCont(){const areas=new Set(NOTES.map(n=>n.area));$('#brain-cont').textContent=NOTES.length+' notas · '+areas.size+' áreas';}
+function piscarNo(id){const g=document.querySelector('#grafo-svg [data-nid="'+id+'"]');if(!g)return;g.classList.add('no-piscando');setTimeout(()=>g.classList.remove('no-piscando'),2200);}
+
+/* editor de nota */
+let notaEditId=null;
+function preencherAreasSelect(){$('#nota-area').innerHTML=Object.keys(AREA).map(a=>'<option value="'+a+'">'+AREA[a].label+'</option>').join('');}
+function abrirEditorNota(id){
+  const n=NOTES.find(x=>x.id===id);preencherAreasSelect();
+  if(n){notaEditId=id;$('#nota-titulo-modal').textContent='EDITAR NOTA';$('#nota-title').value=n.title;$('#nota-area').value=n.area;$('#nota-body').value=n.body;$('#nota-excluir').style.display='';}
+  else{notaEditId=null;$('#nota-titulo-modal').textContent='NOVA NOTA';$('#nota-title').value='';$('#nota-area').value='projetos';$('#nota-body').value='';$('#nota-excluir').style.display='none';}
+  $('#modal-nota').classList.add('aberto');
+}
+$('#nota-fechar').onclick=()=>$('#modal-nota').classList.remove('aberto');
+$('#nota-salvar').onclick=()=>{
+  const title=$('#nota-title').value.trim();if(!title){toast('Dê um título à nota.');return;}
+  const area=$('#nota-area').value, body=$('#nota-body').value.trim();
+  if(notaEditId){const n=NOTES.find(x=>x.id===notaEditId);n.title=title;n.area=area;n.body=body;}
+  else{const id='n'+Date.now().toString(36);NOTES.push({id,area,title,body});REL.push([id,'n1']);}
+  salvarNotas();renderGrafo();$('#modal-nota').classList.remove('aberto');toast('Nota salva.');
+};
+$('#nota-excluir').onclick=()=>{ if(notaEditId){const i=NOTES.findIndex(x=>x.id===notaEditId);if(i>=0)NOTES.splice(i,1);salvarNotas();renderGrafo();}$('#modal-nota').classList.remove('aberto'); };
+$('#grafo-svg').addEventListener('click',e=>{const g=e.target.closest('[data-nid]');if(g)abrirEditorNota(g.getAttribute('data-nid'));});
+$('#brain-add').onclick=()=>abrirEditorNota(null);
+$('#brain-reload').onclick=()=>{renderGrafo();toast('Grafo recarregado.');};
+
+/* ══════════════════════════════════════════════════════════════════════
+   ANTENA
    ══════════════════════════════════════════════════════════════════════ */
 let antenaOnline=false;
 async function checarAntena(){
-  try{const r=await fetch(ANTENA+'/ping',{signal:AbortSignal.timeout(2500)});antenaOnline=r.ok;}
-  catch(e){antenaOnline=false;}
-  const el=$('#status-antena');
-  el.classList.toggle('on',antenaOnline);
-  $('#antena-txt').textContent=antenaOnline?'ANTENA ONLINE':'ANTENA OFFLINE';
+  try{const r=await fetch(ANTENA+'/ping',{signal:AbortSignal.timeout(2500)});antenaOnline=r.ok;}catch(e){antenaOnline=false;}
+  const el=$('#status-antena');el.classList.toggle('on',antenaOnline);$('#antena-txt').textContent=antenaOnline?'ANTENA ONLINE':'ANTENA OFFLINE';
   return antenaOnline;
 }
-function avisoOffline(){return `<div class="card aviso-offline">⚠️ ANTENA OFFLINE — abra um terminal na pasta e rode: <b>node server.js</b><br><span style="font-size:11px">O Jarvis continua funcionando (voz, chat, Second Brain). Só este painel precisa da antena.</span></div>`;}
-
-/* ══════════════════════════════════════════════════════════════════════
-   MÓDULO AGENDA — parser ICS + timeline
-   ══════════════════════════════════════════════════════════════════════ */
-let EVENTOS=[];  // {titulo,local,inicio,fim,diaTodo,cor,calNome}
-
+function avisoOffline(){return '<div class="card aviso-offline">⚠️ ANTENA OFFLINE — abra um terminal na pasta e rode: <b>node server.js</b><br><span style="font-size:11px">O Jarvis continua funcionando (voz, chat, Second Brain). Só este painel precisa da antena.</span></div>';}
 function proxyFetch(url){return fetch(ANTENA+'/proxy?url='+encodeURIComponent(url),{signal:AbortSignal.timeout(15000)});}
 
+/* ══════════════════════════════════════════════════════════════════════
+   AGENDA — parser ICS
+   ══════════════════════════════════════════════════════════════════════ */
+let EVENTOS=[];
 async function carregarAgenda(){
-  const cont=$('#agenda-conteudo');
-  const online=await checarAntena();
+  const cont=$('#agenda-conteudo');const online=await checarAntena();
   const comLink=CALENDARS.filter(c=>c.url&&c.url.trim());
   if(!online){cont.innerHTML=avisoOffline();return;}
   if(!comLink.length){cont.innerHTML='<div class="card"><h3>🗓️ Agenda</h3><div class="vazio">Nenhuma agenda configurada. Abra o ⚙ → Agendas e cole seus links iCal secretos.</div></div>';return;}
   cont.innerHTML='<div class="card"><div class="vazio">Sincronizando agendas…</div></div>';
-  EVENTOS=[];
-  const erros=[];
-  for(const cal of comLink){
-    try{
-      const r=await proxyFetch(cal.url);
-      const txt=await r.text();
-      if(!txt.includes('BEGIN:VCALENDAR'))throw new Error('não parece um iCal');
-      const evs=parseICS(txt,cal);
-      EVENTOS.push(...evs);
-    }catch(e){erros.push(cal.nome+': '+e.message);}
-  }
-  EVENTOS.sort((a,b)=>a.inicio-b.inicio);
-  renderAgenda(erros);
-  atualizarContextoHUD();
+  EVENTOS=[];const erros=[];
+  for(const cal of comLink){try{const r=await proxyFetch(cal.url);const txt=await r.text();if(!txt.includes('BEGIN:VCALENDAR'))throw new Error('não parece um iCal');EVENTOS.push(...parseICS(txt,cal));}catch(e){erros.push(cal.nome+': '+e.message);}}
+  EVENTOS.sort((a,b)=>a.inicio-b.inicio);renderAgenda(erros);atualizarHUD();
 }
-
 function parseICS(texto,cal){
-  // unfolding (linhas continuadas começam com espaço/tab)
-  const linhas=texto.replace(/\r\n/g,'\n').split('\n');
-  const buf=[];
-  for(const l of linhas){ if(/^[ \t]/.test(l)&&buf.length)buf[buf.length-1]+=l.slice(1); else buf.push(l); }
-  const eventos=[];
-  let ev=null;
-  const agora=new Date();
-  const janelaFim=new Date(agora.getTime()+8*864e5); // ~7 dias +
-  const janelaIni=new Date(agora.getFullYear(),agora.getMonth(),agora.getDate());
+  const linhas=texto.replace(/\r\n/g,'\n').split('\n');const buf=[];
+  for(const l of linhas){if(/^[ \t]/.test(l)&&buf.length)buf[buf.length-1]+=l.slice(1);else buf.push(l);}
+  const eventos=[];let ev=null;const agora=new Date();
+  const janelaFim=new Date(agora.getTime()+8*864e5);const janelaIni=new Date(agora.getFullYear(),agora.getMonth(),agora.getDate());
   for(const linha of buf){
     if(linha==='BEGIN:VEVENT'){ev={exdates:[]};continue;}
-    if(linha==='END:VEVENT'){ if(ev){expandirEvento(ev,cal,eventos,janelaIni,janelaFim);} ev=null;continue;}
+    if(linha==='END:VEVENT'){if(ev)expandir(ev,cal,eventos,janelaIni,janelaFim);ev=null;continue;}
     if(!ev)continue;
     const idx=linha.indexOf(':');if(idx<0)continue;
-    const chave=linha.slice(0,idx);const valor=linha.slice(idx+1);
-    const nome=chave.split(';')[0];
+    const chave=linha.slice(0,idx),valor=linha.slice(idx+1),nome=chave.split(';')[0];
     if(nome==='SUMMARY')ev.titulo=valor;
     else if(nome==='LOCATION')ev.local=valor;
     else if(nome==='DTSTART'){ev.inicio=parseData(chave,valor);ev.diaTodo=/VALUE=DATE(?!-TIME)/.test(chave)||/^\d{8}$/.test(valor);}
-    else if(nome==='DTEND'){ev.fim=parseData(chave,valor);}
+    else if(nome==='DTEND')ev.fim=parseData(chave,valor);
     else if(nome==='RRULE')ev.rrule=valor;
-    else if(nome==='EXDATE'){valor.split(',').forEach(v=>ev.exdates.push(+parseData(chave,v)));}
-    else if(nome==='UID')ev.uid=valor;
+    else if(nome==='EXDATE')valor.split(',').forEach(v=>ev.exdates.push(+parseData(chave,v)));
   }
   return eventos;
 }
 function parseData(chave,valor){
-  // dia inteiro AAAAMMDD
-  if(/^\d{8}$/.test(valor)){const y=+valor.slice(0,4),m=+valor.slice(4,6)-1,d=+valor.slice(6,8);return new Date(y,m,d);}
-  // UTC AAAAMMDDTHHMMSSZ
+  if(/^\d{8}$/.test(valor)){return new Date(+valor.slice(0,4),+valor.slice(4,6)-1,+valor.slice(6,8));}
   let m=valor.match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z$/);
   if(m)return new Date(Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5],+m[6]));
-  // com TZID (tratado como horário local do navegador — simplificação segura)
   m=valor.match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})$/);
   if(m)return new Date(+m[1],+m[2]-1,+m[3],+m[4],+m[5],+m[6]);
   const d=new Date(valor);return isNaN(d)?new Date():d;
 }
-function expandirEvento(ev,cal,saida,janelaIni,janelaFim){
+function expandir(ev,cal,saida,jIni,jFim){
   if(!ev.inicio||!ev.titulo)return;
   const dur=(ev.fim&&ev.inicio)?(ev.fim-ev.inicio):(ev.diaTodo?864e5:36e5);
   const base={titulo:ev.titulo,local:ev.local||'',diaTodo:!!ev.diaTodo,cor:cal.cor,calNome:cal.nome};
-  const pushSe=(ini)=>{
-    if(ini>=janelaIni&&ini<=janelaFim&&!ev.exdates.includes(+ini))
-      saida.push({...base,inicio:new Date(ini),fim:new Date(+ini+dur)});
-  };
-  if(!ev.rrule){pushSe(ev.inicio);return;}
-  // RRULE básica
-  const partes={};ev.rrule.split(';').forEach(p=>{const[k,v]=p.split('=');partes[k]=v;});
-  const freq=partes.FREQ;const intervalo=+(partes.INTERVAL||1);
-  let count=partes.COUNT?+partes.COUNT:9999;
-  let until=partes.UNTIL?parseData('',partes.UNTIL):janelaFim;
-  const byday=partes.BYDAY?partes.BYDAY.split(','):null;
-  const diasSemana={SU:0,MO:1,TU:2,WE:3,TH:4,FR:5,SA:6};
-  let cur=new Date(ev.inicio);let n=0;let iter=0;
-  while(cur<=until&&cur<=janelaFim&&n<count&&iter<2000){
-    iter++;
-    if(freq==='WEEKLY'&&byday){
-      // gerar para cada dia da semana marcado, na semana atual
-      for(const bd of byday){const alvo=diasSemana[bd.slice(-2)];if(alvo==null)continue;
-        const d=new Date(cur);d.setDate(d.getDate()+((alvo-d.getDay()+7)%7));
-        if(d>=ev.inicio&&d<=until){pushSe(d);}}
-      cur.setDate(cur.getDate()+7*intervalo);n++;
-    } else {
-      pushSe(new Date(cur));n++;
-      if(freq==='DAILY')cur.setDate(cur.getDate()+intervalo);
-      else if(freq==='WEEKLY')cur.setDate(cur.getDate()+7*intervalo);
-      else if(freq==='MONTHLY')cur.setMonth(cur.getMonth()+intervalo);
-      else if(freq==='YEARLY')cur.setFullYear(cur.getFullYear()+intervalo);
-      else break;
-    }
+  const push=ini=>{if(ini>=jIni&&ini<=jFim&&!ev.exdates.includes(+ini))saida.push({...base,inicio:new Date(ini),fim:new Date(+ini+dur)});};
+  if(!ev.rrule){push(ev.inicio);return;}
+  const P={};ev.rrule.split(';').forEach(x=>{const[k,v]=x.split('=');P[k]=v;});
+  const freq=P.FREQ,intv=+(P.INTERVAL||1);const count=P.COUNT?+P.COUNT:9999;const until=P.UNTIL?parseData('',P.UNTIL):jFim;
+  const byday=P.BYDAY?P.BYDAY.split(','):null;const DS={SU:0,MO:1,TU:2,WE:3,TH:4,FR:5,SA:6};
+  let cur=new Date(ev.inicio),n=0,it=0;
+  while(cur<=until&&cur<=jFim&&n<count&&it<2000){it++;
+    if(freq==='WEEKLY'&&byday){for(const bd of byday){const alvo=DS[bd.slice(-2)];if(alvo==null)continue;const d=new Date(cur);d.setDate(d.getDate()+((alvo-d.getDay()+7)%7));if(d>=ev.inicio&&d<=until)push(d);}cur.setDate(cur.getDate()+7*intv);n++;}
+    else{push(new Date(cur));n++;if(freq==='DAILY')cur.setDate(cur.getDate()+intv);else if(freq==='WEEKLY')cur.setDate(cur.getDate()+7*intv);else if(freq==='MONTHLY')cur.setMonth(cur.getMonth()+intv);else if(freq==='YEARLY')cur.setFullYear(cur.getFullYear()+intv);else break;}
   }
 }
-
-/* — helpers de data/agenda — */
 function mesmoDia(a,b){return a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate();}
 function eventosHoje(){const h=new Date();return EVENTOS.filter(e=>mesmoDia(e.inicio,h));}
-function proximoEvento(){const agora=new Date();return EVENTOS.find(e=>e.inicio>agora);}
+function proximoEvento(){const a=new Date();return EVENTOS.find(e=>e.inicio>a);}
 function fmtHora(d){return d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});}
-function faltaPara(d){const min=Math.round((d-new Date())/60000);if(min<0)return'agora';if(min<60)return'em '+min+'min';const h=Math.floor(min/60);return'em '+h+'h '+(min%60)+'min';}
+function faltaPara(d){const min=Math.round((d-new Date())/60000);if(min<0)return'agora';if(min<60)return'em '+min+'min';return'em '+Math.floor(min/60)+'h '+(min%60)+'min';}
 const DIAS=['DOMINGO','SEGUNDA','TERÇA','QUARTA','QUINTA','SEXTA','SÁBADO'];
-function nomeDia(d){const h=new Date();const amanha=new Date(h.getTime()+864e5);
-  if(mesmoDia(d,h))return'HOJE';if(mesmoDia(d,amanha))return'AMANHÃ';
-  return DIAS[d.getDay()]+' · '+d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});}
-
+function nomeDia(d){const h=new Date(),am=new Date(h.getTime()+864e5);if(mesmoDia(d,h))return'HOJE';if(mesmoDia(d,am))return'AMANHÃ';return DIAS[d.getDay()]+' · '+d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});}
 function renderAgenda(erros){
-  const cont=$('#agenda-conteudo');
-  let html='';
+  const cont=$('#agenda-conteudo');let html='';
   if(erros&&erros.length)html+='<div class="card aviso-offline">⚠️ Algumas agendas não carregaram:<br>'+erros.map(escaparHtml).join('<br>')+'</div>';
-  const prox=proximoEvento();
-  if(prox){html+='<div class="countdown">⏳ Próximo: <b>'+escaparHtml(prox.titulo)+'</b> — '+(prox.diaTodo?'hoje (dia todo)':fmtHora(prox.inicio)+', '+faltaPara(prox.inicio))+'</div>';}
-  // agrupar por dia
-  const grupos={};
-  EVENTOS.forEach(e=>{const k=e.inicio.toDateString();(grupos[k]=grupos[k]||[]).push(e);});
+  const p=proximoEvento();if(p)html+='<div class="countdown">⏳ Próximo: <b>'+escaparHtml(p.titulo)+'</b> — '+(p.diaTodo?'hoje (dia todo)':fmtHora(p.inicio)+', '+faltaPara(p.inicio))+'</div>';
+  const grupos={};EVENTOS.forEach(e=>{const k=e.inicio.toDateString();(grupos[k]=grupos[k]||[]).push(e);});
   const chaves=Object.keys(grupos).sort((a,b)=>new Date(a)-new Date(b));
-  if(!chaves.length){html+='<div class="card"><h3>🗓️ Agenda</h3><div class="vazio">Nada nos próximos dias, '+USUARIO+'. Aproveite. ✨</div></div>';}
-  for(const k of chaves){
-    const d=new Date(k);
-    html+='<div class="card"><div class="dia-grupo">'+nomeDia(d)+'</div>';
-    grupos[k].forEach(e=>{
-      html+='<div class="evento"><div class="bolinha" style="color:'+e.cor+';background:'+e.cor+'"></div>'
-        +'<div class="hora">'+(e.diaTodo?'DIA TODO':fmtHora(e.inicio))+'</div>'
-        +'<div class="info-ev"><div class="t">'+escaparHtml(e.titulo)+'</div>'
-        +(e.local?'<div class="l">📍 '+escaparHtml(e.local)+'</div>':'')
-        +'<div class="cal-nome">'+escaparHtml(e.calNome)+'</div></div></div>';
-    });
-    html+='</div>';
-  }
+  if(!chaves.length)html+='<div class="card"><h3>🗓️ Agenda</h3><div class="vazio">Nada nos próximos dias, '+USUARIO+'. Aproveite. ✨</div></div>';
+  for(const k of chaves){const d=new Date(k);html+='<div class="card"><div class="dia-grupo">'+nomeDia(d)+'</div>';
+    grupos[k].forEach(e=>{html+='<div class="evento"><div class="bolinha" style="color:'+e.cor+';background:'+e.cor+'"></div><div class="hora">'+(e.diaTodo?'DIA TODO':fmtHora(e.inicio))+'</div><div class="info-ev"><div class="t">'+escaparHtml(e.titulo)+'</div>'+(e.local?'<div class="l">📍 '+escaparHtml(e.local)+'</div>':'')+'<div class="cal-nome">'+escaparHtml(e.calNome)+'</div></div></div>';});
+    html+='</div>';}
   cont.innerHTML=html;
 }
-function falarHoje(){
-  const h=eventosHoje();
-  if(!h.length){responder('Sua agenda de hoje está livre, '+USUARIO+'.');return;}
-  const txt=h.map(e=>(e.diaTodo?'o dia todo, ':'às '+fmtHora(e.inicio)+', ')+e.titulo).join('; ');
-  responder('Hoje você tem '+h.length+(h.length>1?' compromissos: ':' compromisso: ')+txt+'.');
-}
-function falarSemana(){
-  if(!EVENTOS.length){responder('Nada agendado para os próximos dias, '+USUARIO+'.');return;}
-  const grupos={};EVENTOS.forEach(e=>{const k=nomeDia(e.inicio);(grupos[k]=grupos[k]||[]).push(e);});
-  const txt=Object.keys(grupos).map(k=>k.replace('·','')+': '+grupos[k].map(e=>e.titulo).join(', ')).join('. ');
-  responder('Resumo da semana. '+txt+'.');
-}
+async function falarHoje(){const h=eventosHoje();if(!h.length){await dizer('Sua agenda de hoje está livre, '+USUARIO+'.');return;}await dizer('Hoje você tem '+h.length+(h.length>1?' compromissos: ':' compromisso: ')+h.map(e=>(e.diaTodo?'o dia todo, ':'às '+fmtHora(e.inicio)+', ')+e.titulo).join('; ')+'.');}
+async function falarSemana(){if(!EVENTOS.length){await dizer('Nada agendado para os próximos dias, '+USUARIO+'.');return;}const g={};EVENTOS.forEach(e=>{const k=nomeDia(e.inicio);(g[k]=g[k]||[]).push(e);});await dizer('Resumo da semana. '+Object.keys(g).map(k=>k.replace('·','')+': '+g[k].map(e=>e.titulo).join(', ')).join('. ')+'.');}
 
 /* ══════════════════════════════════════════════════════════════════════
-   MÓDULO E-MAILS — busca via antena + triagem em 1 chamada + cache
+   E-MAILS
    ══════════════════════════════════════════════════════════════════════ */
-let EMAILS=[]; // {id,conta,cor,remetente,assunto,data,trecho,lido,balde,resumo,local}
-
+let EMAILS=[];
 async function carregarEmails(forcar){
-  const cont=$('#emails-conteudo');
-  const online=await checarAntena();
+  const cont=$('#emails-conteudo');const online=await checarAntena();
   if(!online){cont.innerHTML=avisoOffline();return;}
   const contas=EMAILS_CFG.filter(c=>c.senha&&c.senha.trim());
   if(!contas.length){cont.innerHTML='<div class="card"><h3>📧 E-mails</h3><div class="vazio">Nenhuma conta com senha de app. Abra o ⚙ → E-mails.</div></div>';return;}
   cont.innerHTML='<div class="card"><div class="vazio">Buscando e-mails nas '+contas.length+' contas…</div></div>';
   EMAILS=[];const erros=[];
-  for(const c of contas){
-    try{
-      const r=await fetch(ANTENA+'/emails',{method:'POST',headers:{'content-type':'application/json'},
-        body:JSON.stringify({host:c.host,porta:c.porta||993,usuario:c.email,senhaApp:c.senha,quantidade:20}),signal:AbortSignal.timeout(30000)});
-      const j=await r.json();
-      if(!j.ok){erros.push(c.apelido+': '+j.erro);continue;}
-      j.emails.forEach(e=>EMAILS.push({...e,conta:c.apelido,cor:c.cor}));
-    }catch(e){erros.push(c.apelido+': '+e.message);}
-  }
-  await triar(forcar);
-  renderEmails(erros);
-  atualizarContextoHUD();
+  for(const c of contas){try{
+    const r=await fetch(ANTENA+'/emails',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({host:c.host,porta:c.porta||993,usuario:c.email,senhaApp:c.senha,quantidade:20}),signal:AbortSignal.timeout(30000)});
+    const j=await r.json();if(!j.ok){erros.push(c.apelido+': '+j.erro);continue;}
+    j.emails.forEach(e=>EMAILS.push({...e,conta:c.apelido,cor:c.cor}));
+  }catch(e){erros.push(c.apelido+': '+e.message);}}
+  await triar(forcar);renderEmails(erros);atualizarHUD();
 }
-
 async function triar(forcar){
   if(forcar)TRIAGE={};
-  // aplica cache
   const novos=EMAILS.filter(e=>!TRIAGE[e.id]);
   if(novos.length){
-    if(API_KEY){
-      try{ await triarComIA(novos); }
-      catch(e){ novos.forEach(e=>TRIAGE[e.id]={...triarLocal(e),local:true}); }
-    } else {
-      novos.forEach(e=>TRIAGE[e.id]={...triarLocal(e),local:true});
-    }
+    if(API_KEY){try{await triarComIA(novos);}catch(e){novos.forEach(e=>TRIAGE[e.id]={...triarLocal(e),local:true});}}
+    else novos.forEach(e=>TRIAGE[e.id]={...triarLocal(e),local:true});
     LS.set('jarvis_email_triage',TRIAGE);
   }
   EMAILS.forEach(e=>{const t=TRIAGE[e.id]||triarLocal(e);e.balde=t.balde;e.resumo=t.resumo;e.local=t.local;});
 }
 async function triarComIA(lote){
   const compacto=lote.map(e=>({id:e.id,de:e.remetente,assunto:e.assunto,trecho:(e.trecho||'').slice(0,200)}));
-  const sys='Você é um triador de e-mails. Classifique cada e-mail em um balde e resuma em UMA frase curta em português. Baldes: "acao" (pede resposta, tarefa, decisão ou tem prazo — alguém esperando), "info" (vale saber, não exige nada — confirmação, recibo, atualização), "ruido" (promoção, newsletter, notificação automática). Responda APENAS um array JSON: [{"id":"...","balde":"acao|info|ruido","resumo":"..."}]. Sem texto fora do JSON.';
-  const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',
-    headers:{'content-type':'application/json','x-api-key':API_KEY,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
-    body:JSON.stringify({model:CONFIG.model,max_tokens:1500,system:sys,messages:[{role:'user',content:JSON.stringify(compacto)}]})});
-  const j=await r.json();
-  if(j.error)throw new Error(j.error.message);
-  let txt=(j.content&&j.content[0]&&j.content[0].text)||'[]';
-  txt=txt.slice(txt.indexOf('['),txt.lastIndexOf(']')+1);
-  const arr=JSON.parse(txt);
-  arr.forEach(x=>{if(x&&x.id)TRIAGE[x.id]={balde:x.balde||'info',resumo:x.resumo||''};});
-  // garante que todos do lote tenham algo
+  const sys='Você é um triador de e-mails. Classifique cada e-mail em um balde e resuma em UMA frase curta em português. Baldes: "acao" (pede resposta, tarefa, decisão ou tem prazo), "info" (vale saber, não exige nada), "ruido" (promoção, newsletter, notificação automática). Responda APENAS um array JSON: [{"id":"...","balde":"acao|info|ruido","resumo":"..."}]. Sem texto fora do JSON.';
+  const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'x-api-key':API_KEY,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true','content-type':'application/json'},body:JSON.stringify({model:CONFIG.model,max_tokens:1500,system:sys,messages:[{role:'user',content:JSON.stringify(compacto)}]})});
+  const j=await r.json();if(j.error)throw new Error(j.error.message);
+  let txt=(j.content&&j.content[0]&&j.content[0].text)||'[]';txt=txt.slice(txt.indexOf('['),txt.lastIndexOf(']')+1);
+  JSON.parse(txt).forEach(x=>{if(x&&x.id)TRIAGE[x.id]={balde:x.balde||'info',resumo:x.resumo||''};});
   lote.forEach(e=>{if(!TRIAGE[e.id])TRIAGE[e.id]={...triarLocal(e),local:true};});
 }
-function triarLocal(e){
-  const s=((e.remetente||'')+' '+(e.assunto||'')+' '+(e.trecho||'')).toLowerCase();
-  if(/(noreply|no-reply|newsletter|unsubscribe|promo|promoção|desconto|oferta|marketing|notification|não responda)/.test(s))
-    return{balde:'ruido',resumo:e.assunto||'Mensagem automática'};
-  if(/(\?|prazo|urgente|fatura|vencimento|reunião|reuniao|por favor|aguardo|pendente|assinar|confirmar|responder|deadline)/.test(s))
-    return{balde:'acao',resumo:e.assunto||'Pede sua atenção'};
-  return{balde:'info',resumo:e.assunto||'Informativo'};
-}
+function triarLocal(e){const s=((e.remetente||'')+' '+(e.assunto||'')+' '+(e.trecho||'')).toLowerCase();
+  if(/(noreply|no-reply|newsletter|unsubscribe|promo|promoção|desconto|oferta|marketing|notification|não responda)/.test(s))return{balde:'ruido',resumo:e.assunto||'Mensagem automática'};
+  if(/(\?|prazo|urgente|fatura|vencimento|reunião|reuniao|por favor|aguardo|pendente|assinar|confirmar|responder|deadline)/.test(s))return{balde:'acao',resumo:e.assunto||'Pede sua atenção'};
+  return{balde:'info',resumo:e.assunto||'Informativo'};}
 function contarAcao(){return EMAILS.filter(e=>e.balde==='acao').length;}
 function acaoList(){return EMAILS.filter(e=>e.balde==='acao');}
-
-function tempoRelativo(dataStr){
-  const d=new Date(dataStr);if(isNaN(d))return'';
-  const min=Math.round((Date.now()-d)/60000);
-  if(min<1)return'agora';if(min<60)return'há '+min+' min';
-  const h=Math.floor(min/60);if(h<24)return'há '+h+' h';
-  return'há '+Math.floor(h/24)+' d';
-}
+function tempoRel(s){const d=new Date(s);if(isNaN(d))return'';const min=Math.round((Date.now()-d)/60000);if(min<1)return'agora';if(min<60)return'há '+min+' min';const h=Math.floor(min/60);if(h<24)return'há '+h+' h';return'há '+Math.floor(h/24)+' d';}
+function remNome(r){const m=r&&r.match(/"?([^"<]+)"?\s*<?/);return((m?m[1]:r||'').trim())||r;}
 function renderEmails(erros){
-  const cont=$('#emails-conteudo');
-  let html='';
-  if(erros&&erros.length)html+='<div class="card aviso-offline">⚠️ '+erros.map(escaparHtml).join('<br>')+'<br><span style="font-size:11px">Senha de app inválida ou 2 etapas desativada? Refaça em myaccount.google.com/apppasswords</span></div>';
-  const baldes=[['acao','⚡ AÇÃO','balde-acao'],['info','ℹ️ INFO','balde-info'],['ruido','🔇 RUÍDO','balde-ruido']];
-  for(const[b,tit,cls]of baldes){
+  const cont=$('#emails-conteudo');let html='';
+  if(erros&&erros.length)html+='<div class="card aviso-offline">⚠️ '+erros.map(escaparHtml).join('<br>')+'<br><span style="font-size:11px">Senha de app inválida ou 2 etapas desativada? Refaça a senha de app do provedor.</span></div>';
+  html+='<div style="margin-bottom:12px"><button class="btn sec mini" onclick="carregarEmails(true)">↻ atualizar</button></div>';
+  for(const[b,tit,cls]of [['acao','⚡ AÇÃO','balde-acao'],['info','ℹ️ INFO','balde-info'],['ruido','🔇 RUÍDO','balde-ruido']]){
     const itens=EMAILS.filter(e=>e.balde===b).sort((a,b)=>new Date(b.data)-new Date(a.data));
-    const recolhido=b==='ruido';
-    html+='<div class="card '+cls+'"><div class="balde-tit" onclick="this.parentNode.classList.toggle(\'recolhido\')">'+tit+' ('+itens.length+')</div><div class="balde-corpo" '+(recolhido?'style="display:none"':'')+'>';
+    html+='<div class="card '+cls+'"><div class="balde-tit" onclick="this.parentNode.querySelector(\'.balde-corpo\').classList.toggle(\'escondido\')">'+tit+' ('+itens.length+')</div><div class="balde-corpo'+(b==='ruido'?' escondido':'')+'">';
     if(!itens.length)html+='<div class="vazio">Nada aqui. '+(b==='acao'?'Tudo em dia. ✨':'')+'</div>';
-    itens.forEach(e=>{
-      html+='<div class="email-item" onclick="this.classList.toggle(\'aberto\')">'
-        +'<div class="email-top"><span class="conta-dot" style="background:'+e.cor+'"></span>'
-        +'<span class="rem">'+escaparHtml(remNome(e.remetente))+'</span>'
-        +'<span class="quando">'+tempoRelativo(e.data)+'</span></div>'
-        +'<div class="email-resumo">'+escaparHtml(e.resumo||'')+(e.local?'<span class="triagem-local">· triagem local</span>':'')+'</div>'
-        +'<div class="email-assunto">✉️ '+escaparHtml(e.assunto)+' · <span style="color:var(--text-dim)">'+escaparHtml(e.conta)+'</span></div>'
-        +'<div class="email-trecho">'+escaparHtml(e.trecho||'(sem prévia)')+'</div></div>';
-    });
+    itens.forEach(e=>{html+='<div class="email-item" onclick="this.classList.toggle(\'aberto\')"><div class="email-top"><span class="conta-dot" style="background:'+e.cor+'"></span><span class="rem">'+escaparHtml(remNome(e.remetente))+'</span><span class="quando">'+tempoRel(e.data)+'</span></div><div class="email-resumo">'+escaparHtml(e.resumo||'')+(e.local?'<span class="triagem-local">· triagem local</span>':'')+'</div><div class="email-assunto">✉️ '+escaparHtml(e.assunto)+' · <span style="color:var(--text-dim)">'+escaparHtml(e.conta)+'</span></div><div class="email-trecho">'+escaparHtml(e.trecho||'(sem prévia)')+'</div></div>';});
     html+='</div></div>';
   }
   cont.innerHTML=html;
 }
-function remNome(r){const m=r&&r.match(/"?([^"<]+)"?\s*<?/);return(m?m[1]:r||'').trim()||r;}
-function falarEmails(){
-  const a=EMAILS.filter(e=>e.balde==='acao').length,i=EMAILS.filter(e=>e.balde==='info').length,ru=EMAILS.filter(e=>e.balde==='ruido').length;
-  let txt='Você tem '+EMAILS.length+' e-mails recentes: '+a+' pedem ação, '+i+' são informativos e '+ru+' são ruído. ';
-  if(a){txt+='Os que pedem ação: '+acaoList().slice(0,5).map(e=>remNome(e.remetente)+' — '+e.resumo).join('; ')+'.';}
-  else txt+='Nada urgente, '+USUARIO+'.';
-  responder(txt);
-}
-function falarAcao(){
-  const a=acaoList();
-  if(!a.length){responder('Nenhum e-mail pedindo ação, '+USUARIO+'. Caixa sob controle. ✨');return;}
-  responder('Você tem '+a.length+(a.length>1?' e-mails que pedem ação: ':' e-mail que pede ação: ')+a.slice(0,6).map(e=>remNome(e.remetente)+', '+e.resumo).join('; ')+'.');
-}
+async function falarEmails(){const a=contarAcao(),i=EMAILS.filter(e=>e.balde==='info').length,ru=EMAILS.filter(e=>e.balde==='ruido').length;let txt='Você tem '+EMAILS.length+' e-mails recentes: '+a+' pedem ação, '+i+' informativos e '+ru+' ruído. ';txt+=a?'Ação: '+acaoList().slice(0,5).map(e=>remNome(e.remetente)+' — '+e.resumo).join('; ')+'.':'Nada urgente, '+USUARIO+'.';await dizer(txt);}
+async function falarAcao(){const a=acaoList();if(!a.length){await dizer('Nenhum e-mail pedindo ação, '+USUARIO+'. Caixa sob controle.');return;}await dizer('Você tem '+a.length+(a.length>1?' e-mails que pedem ação: ':' e-mail que pede ação: ')+a.slice(0,6).map(e=>remNome(e.remetente)+', '+e.resumo).join('; ')+'.');}
 
 /* ══════════════════════════════════════════════════════════════════════
-   MÓDULO NOTÍCIAS — RSS Google News via antena + cache
+   NOTÍCIAS
    ══════════════════════════════════════════════════════════════════════ */
-let NOTICIAS={}; // {assunto:[{titulo,fonte,link,quando}]}
-
+let NOTICIAS={};
 async function carregarNoticias(forcar){
-  const cont=$('#noticias-conteudo');
-  const online=await checarAntena();
+  const cont=$('#noticias-conteudo');const online=await checarAntena();
   if(!online){cont.innerHTML=avisoOffline();return;}
   cont.innerHTML='<div class="card"><div class="vazio">Buscando manchetes…</div></div>';
-  const intervaloMs=(CONFIG.noticiasIntervalo||30)*60000;
-  for(const assunto of NEWS_CFG.assuntos){
-    const cache=NEWS_CACHE[assunto];
-    if(!forcar&&cache&&(Date.now()-cache.ts)<intervaloMs){NOTICIAS[assunto]=cache.itens;continue;}
-    try{
-      const url='https://news.google.com/rss/search?q='+encodeURIComponent(assunto)+'&hl='+NEWS_CFG.hl+'&gl='+NEWS_CFG.gl+'&ceid='+NEWS_CFG.gl+':'+NEWS_CFG.hl.split('-')[0];
-      const r=await proxyFetch(url);
-      const xml=await r.text();
-      const itens=parseRSS(xml).slice(0,NEWS_CFG.qtd||5);
-      NOTICIAS[assunto]=itens;
-      NEWS_CACHE[assunto]={ts:Date.now(),itens};
+  const intervalo=(CONFIG.noticiasIntervalo||30)*60000;
+  for(const assunto of NEWS_CFG.assuntos){const cache=NEWS_CACHE[assunto];
+    if(!forcar&&cache&&(Date.now()-cache.ts)<intervalo){NOTICIAS[assunto]=cache.itens;continue;}
+    try{const url='https://news.google.com/rss/search?q='+encodeURIComponent(assunto)+'&hl='+NEWS_CFG.hl+'&gl='+NEWS_CFG.gl+'&ceid='+NEWS_CFG.gl+':'+NEWS_CFG.hl.split('-')[0];
+      const r=await proxyFetch(url);const xml=await r.text();const itens=parseRSS(xml).slice(0,NEWS_CFG.qtd||5);NOTICIAS[assunto]=itens;NEWS_CACHE[assunto]={ts:Date.now(),itens};
     }catch(e){NOTICIAS[assunto]=NOTICIAS[assunto]||[];}
   }
-  LS.set('jarvis_news_cache',NEWS_CACHE);
-  renderNoticias();
+  LS.set('jarvis_news_cache',NEWS_CACHE);renderNoticias();
 }
-function parseRSS(xml){
-  const doc=new DOMParser().parseFromString(xml,'text/xml');
-  return[...doc.querySelectorAll('item')].map(it=>{
-    const titRaw=(it.querySelector('title')?.textContent||'').trim();
-    const fonte=it.querySelector('source')?.textContent||'';
-    return{titulo:limparTitulo(titRaw,fonte),fonte,link:it.querySelector('link')?.textContent||'#',quando:it.querySelector('pubDate')?.textContent||''};
-  });
-}
-function limparTitulo(t,fonte){ if(fonte)t=t.replace(new RegExp('\\s*-\\s*'+fonte.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\s*$'),''); return t.replace(/\s*-\s*[^-]+$/,m=>/[A-Za-zÀ-ÿ]/.test(m)&&m.length<40?'':m).trim()||t; }
+function parseRSS(xml){const doc=new DOMParser().parseFromString(xml,'text/xml');return[...doc.querySelectorAll('item')].map(it=>{const t=(it.querySelector('title')?.textContent||'').trim();const f=it.querySelector('source')?.textContent||'';return{titulo:limparTitulo(t,f),fonte:f,link:it.querySelector('link')?.textContent||'#',quando:it.querySelector('pubDate')?.textContent||''};});}
+function limparTitulo(t,fonte){if(fonte)t=t.replace(new RegExp('\\s*-\\s*'+fonte.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\s*$'),'');return t.trim();}
+function tempoRelRSS(str){const d=new Date(str);if(isNaN(d))return'';const h=Math.round((Date.now()-d)/3600000);if(h<1)return'há minutos';if(h<24)return'há '+h+' h';return'há '+Math.floor(h/24)+' d';}
 function renderNoticias(){
-  const cont=$('#noticias-conteudo');
-  let html='<div style="margin-bottom:12px"><button class="btn sec mini" onclick="carregarNoticias(true)">↻ atualizar agora</button></div>';
-  for(const assunto of NEWS_CFG.assuntos){
-    const itens=NOTICIAS[assunto]||[];
-    html+='<div class="card"><h3>📰 '+escaparHtml(assunto)+'</h3>';
+  const cont=$('#noticias-conteudo');let html='<div style="margin-bottom:12px"><button class="btn sec mini" onclick="carregarNoticias(true)">↻ atualizar agora</button></div>';
+  for(const assunto of NEWS_CFG.assuntos){const itens=NOTICIAS[assunto]||[];html+='<div class="card"><h3>📰 '+escaparHtml(assunto)+'</h3>';
     if(!itens.length)html+='<div class="vazio">Sem manchetes agora.</div>';
-    itens.forEach(n=>{html+='<a class="noticia" href="'+escaparAttr(n.link)+'" target="_blank" rel="noopener">'
-      +'<div class="n-tit">'+escaparHtml(n.titulo)+'</div>'
-      +'<div class="n-meta">'+escaparHtml(n.fonte)+(n.quando?' · '+tempoRelativoRSS(n.quando):'')+'</div></a>';});
-    html+='</div>';
-  }
+    itens.forEach(n=>{html+='<a class="noticia" href="'+escaparAttr(n.link)+'" target="_blank" rel="noopener"><div class="n-tit">'+escaparHtml(n.titulo)+'</div><div class="n-meta">'+escaparHtml(n.fonte)+(n.quando?' · '+tempoRelRSS(n.quando):'')+'</div></a>';});
+    html+='</div>';}
   cont.innerHTML=html;
 }
-function escaparAttr(s){return(s||'').replace(/"/g,'&quot;');}
-function tempoRelativoRSS(str){const d=new Date(str);if(isNaN(d))return'';const h=Math.round((Date.now()-d)/3600000);if(h<1)return'há minutos';if(h<24)return'há '+h+' h';return'há '+Math.floor(h/24)+' d';}
-function falarNoticias(){
-  const partes=[];
-  for(const a of NEWS_CFG.assuntos){const it=NOTICIAS[a]||[];if(it.length)partes.push('Sobre '+a+': '+it.slice(0,2).map(n=>n.titulo).join('; '));}
-  responder(partes.length?'Manchetes do momento. '+partes.join('. ')+'.':'Não consegui manchetes agora, '+USUARIO+'.');
-}
-function falarNoticiasAssunto(assunto){
-  const chave=NEWS_CFG.assuntos.find(a=>a.toLowerCase().includes(assunto)||assunto.includes(a.toLowerCase()));
-  const it=chave?NOTICIAS[chave]:null;
-  if(it&&it.length)responder('Notícias sobre '+chave+': '+it.slice(0,3).map(n=>n.titulo).join('; ')+'.');
-  else responder('Não tenho esse assunto no radar, '+USUARIO+'. Adicione "'+assunto+'" no ⚙ → Notícias.');
-}
+async function falarNoticias(){const partes=[];for(const a of NEWS_CFG.assuntos){const it=NOTICIAS[a]||[];if(it.length)partes.push('Sobre '+a+': '+it.slice(0,2).map(n=>n.titulo).join('; '));}await dizer(partes.length?'Manchetes do momento. '+partes.join('. ')+'.':'Não consegui manchetes agora, '+USUARIO+'.');}
+async function falarNoticiasAssunto(assunto){const chave=NEWS_CFG.assuntos.find(a=>semAcento(a.toLowerCase()).includes(semAcento(assunto))||semAcento(assunto).includes(semAcento(a.toLowerCase())));const it=chave?NOTICIAS[chave]:null;if(it&&it.length)await dizer('Notícias sobre '+chave+': '+it.slice(0,3).map(n=>n.titulo).join('; ')+'.');else await dizer('Não tenho esse assunto no radar, '+USUARIO+'. Adicione no ⚙ → Notícias.');}
 
 /* ══════════════════════════════════════════════════════════════════════
-   MÓDULO MORNING DIGEST
+   MORNING DIGEST
    ══════════════════════════════════════════════════════════════════════ */
 async function gerarDigest(auto){
-  const cont=$('#digest-conteudo');
-  const hojeStr=new Date().toDateString();
-  if(auto&&LS.get('jarvis_last_digest','')===hojeStr)return; // automático não repete no dia
+  const cont=$('#digest-conteudo');const hojeStr=new Date().toDateString();
+  if(auto&&localStorage.getItem('jarvis_last_digest')===hojeStr)return;
   cont.innerHTML='<div class="vazio">Montando seu briefing, '+USUARIO+'…</div>';
-
-  // reúne tudo localmente (sem gastar token)
   await checarAntena();
-  if(antenaOnline){ await carregarAgenda(); await carregarEmails(); await carregarNoticias(); }
+  if(antenaOnline){await carregarAgenda();await carregarEmails();await carregarNoticias();}
   const clima=CONFIG.clima?await buscarClima():null;
-  const pacote=montarPacoteDigest(clima);
-
+  const pacote=montarPacote(clima);
   let texto;
-  if(API_KEY){
-    try{ texto=await digestComIA(pacote,clima); }
-    catch(e){ texto=digestLocal(pacote,clima); }
-  } else {
-    texto=digestLocal(pacote,clima);
-  }
+  if(API_KEY){try{texto=await digestComIA(pacote);}catch(e){texto=digestLocal(pacote,clima);}}else texto=digestLocal(pacote,clima);
   const dataFmt=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'});
-  cont.innerHTML='<div class="digest-hero"><h3 style="color:var(--accent);letter-spacing:2px">MORNING DIGEST</h3>'
-    +'<div style="text-transform:capitalize;margin-top:4px">'+escaparHtml(dataFmt)+'</div>'
-    +(clima?'<div class="clima">🌤️ '+escaparHtml(clima.resumo)+'</div>':'')+'</div>'
-    +'<div class="card"><div id="digest-texto">'+escaparHtml(texto)+'</div></div>';
-  LS.set('jarvis_last_digest',hojeStr);
-  falar(texto);
+  cont.innerHTML='<div class="digest-hero"><h3 style="color:var(--accent);letter-spacing:2px">MORNING DIGEST</h3><div style="text-transform:capitalize;margin-top:4px">'+escaparHtml(dataFmt)+'</div>'+(clima?'<div class="clima">🌤️ '+escaparHtml(clima.resumo)+'</div>':'')+'</div><div class="card">'+escaparHtml(texto)+'</div>';
+  localStorage.setItem('jarvis_last_digest',hojeStr);
+  irPara('digest');await dizer(texto);
 }
-function montarPacoteDigest(clima){
-  const hoje=eventosHoje().slice(0,15).map(e=>(e.diaTodo?'dia todo':fmtHora(e.inicio))+' · '+e.titulo);
-  const acao=acaoList().slice(0,6).map(e=>remNome(e.remetente)+': '+e.resumo);
-  const manchetes={};NEWS_CFG.assuntos.forEach(a=>{const it=NOTICIAS[a]||[];if(it.length)manchetes[a]=it.slice(0,3).map(n=>n.titulo);});
-  const metas=BRAIN.filter(b=>b.tipo==='meta').map(b=>b.texto).slice(0,2);
-  return{agenda:hoje,totalEmails:EMAILS.length,acao,manchetes,metas,clima:clima?clima.resumo:null};
+function montarPacote(clima){
+  return{agenda:eventosHoje().slice(0,15).map(e=>(e.diaTodo?'dia todo':fmtHora(e.inicio))+' · '+e.titulo),
+    totalEmails:EMAILS.length,acao:acaoList().slice(0,6).map(e=>remNome(e.remetente)+': '+e.resumo),
+    manchetes:(()=>{const o={};NEWS_CFG.assuntos.forEach(a=>{const it=NOTICIAS[a]||[];if(it.length)o[a]=it.slice(0,3).map(n=>n.titulo);});return o;})(),
+    metas:NOTES.filter(n=>n.area==='metas').map(n=>n.body).slice(0,2),clima:clima?clima.resumo:null};
 }
-async function digestComIA(p,clima){
-  const sys=buildSystemPromptBase()+'\n\nMonte um MORNING DIGEST falado, corrido e natural, na sua personalidade (formal, elegante, breve). Comece com saudação de bom dia ao '+USUARIO+'. Termine SEMPRE com uma frase de foco do dia conectada às metas dele. Seja caloroso mas conciso.';
-  const user='Dados de hoje (compacto):\n'+JSON.stringify(p,null,0);
-  const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',
-    headers:{'content-type':'application/json','x-api-key':API_KEY,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
-    body:JSON.stringify({model:CONFIG.model,max_tokens:500,system:sys,messages:[{role:'user',content:user}]})});
-  const j=await r.json();if(j.error)throw new Error(j.error.message);
-  return(j.content&&j.content[0]&&j.content[0].text)||digestLocal(p,clima);
+async function digestComIA(p){
+  const sys=buildSystemPromptBase()+'\n\nMonte um MORNING DIGEST falado, corrido e natural, na sua personalidade. Comece com saudação de bom dia ao '+USUARIO+'. Termine SEMPRE com uma frase de foco do dia conectada às metas dele. Caloroso mas conciso.';
+  const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'x-api-key':API_KEY,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true','content-type':'application/json'},body:JSON.stringify({model:CONFIG.model,max_tokens:500,system:sys,messages:[{role:'user',content:'Dados de hoje: '+JSON.stringify(p)}]})});
+  const j=await r.json();if(j.error)throw new Error(j.error.message);return(j.content&&j.content[0]&&j.content[0].text)||digestLocal(p,null);
 }
 function digestLocal(p,clima){
-  const hora=new Date().getHours();
-  const saud=hora<12?'Bom dia':hora<18?'Boa tarde':'Boa noite';
+  const h=new Date().getHours();const saud=h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';
   let t=saud+', '+USUARIO+'. Aqui está o seu resumo. ';
   if(clima)t+='O tempo em '+CONFIG.cidade+': '+clima.resumo+'. ';
   t+=p.agenda.length?'Na agenda de hoje: '+p.agenda.join('; ')+'. ':'Sua agenda de hoje está livre. ';
-  t+='Você tem '+p.totalEmails+' e-mails recentes; ';
-  t+=p.acao.length?p.acao.length+' pedem ação: '+p.acao.join('; ')+'. ':'nenhum pede ação imediata. ';
-  const assuntos=Object.keys(p.manchetes);
-  if(assuntos.length)t+='Nas notícias: '+assuntos.slice(0,3).map(a=>a+' — '+p.manchetes[a][0]).join('; ')+'. ';
-  t+=p.metas.length?'Foco do dia: avance em '+p.metas[0]+'. Mãos à obra.':'Tenha um excelente dia.';
+  t+='Você tem '+p.totalEmails+' e-mails recentes; '+(p.acao.length?p.acao.length+' pedem ação: '+p.acao.join('; ')+'. ':'nenhum pede ação imediata. ');
+  const as=Object.keys(p.manchetes);if(as.length)t+='Nas notícias: '+as.slice(0,3).map(a=>a+' — '+p.manchetes[a][0]).join('; ')+'. ';
+  t+=p.metas.length?'Foco do dia: avance em '+p.metas[0]+' Mãos à obra.':'Tenha um excelente dia.';
   return t;
 }
 async function buscarClima(){
-  try{
-    let geo=LS.get('jarvis_geo',null);
-    if(!geo||geo.cidade!==CONFIG.cidade){
-      const g=await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(CONFIG.cidade)+'&count=1&language=pt&format=json').then(r=>r.json());
-      if(g.results&&g.results[0]){geo={cidade:CONFIG.cidade,lat:g.results[0].latitude,lon:g.results[0].longitude};LS.set('jarvis_geo',geo);}
-      else return null;
-    }
+  try{let geo=LS.get('jarvis_geo',null);
+    if(!geo||geo.cidade!==CONFIG.cidade){const g=await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(CONFIG.cidade)+'&count=1&language=pt&format=json').then(r=>r.json());if(g.results&&g.results[0]){geo={cidade:CONFIG.cidade,lat:g.results[0].latitude,lon:g.results[0].longitude};LS.set('jarvis_geo',geo);}else return null;}
     const w=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+geo.lat+'&longitude='+geo.lon+'&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1').then(r=>r.json());
-    const cod=w.current?.weather_code;const temp=Math.round(w.current?.temperature_2m);
-    const max=Math.round(w.daily?.temperature_2m_max?.[0]);const min=Math.round(w.daily?.temperature_2m_min?.[0]);
-    return{resumo:CONFIG.cidade+', '+temp+'°C ('+descClima(cod)+'), máx '+max+'° / mín '+min+'°'};
+    const temp=Math.round(w.current?.temperature_2m),max=Math.round(w.daily?.temperature_2m_max?.[0]),min=Math.round(w.daily?.temperature_2m_min?.[0]);
+    return{resumo:CONFIG.cidade+', '+temp+'°C ('+descClima(w.current?.weather_code)+'), máx '+max+'° / mín '+min+'°'};
   }catch(e){return null;}
 }
 function descClima(c){const m={0:'céu limpo',1:'quase limpo',2:'parcialmente nublado',3:'nublado',45:'névoa',48:'névoa',51:'garoa',53:'garoa',55:'garoa',61:'chuva fraca',63:'chuva',65:'chuva forte',71:'neve',80:'pancadas',81:'pancadas',82:'pancadas fortes',95:'tempestade',96:'tempestade'};return m[c]||'tempo variável';}
 
 /* ══════════════════════════════════════════════════════════════════════
-   SECOND BRAIN — grafo neural + memória viva
+   HUD
    ══════════════════════════════════════════════════════════════════════ */
-const cv=$('#grafo');const ctx=cv.getContext('2d');let nós=[];
-function renderBrain(){
-  const lista=$('#brain-lista');
-  lista.innerHTML=BRAIN.map((b,i)=>'<div class="mem-item"><span class="tag '+(b.tipo==='meta'?'meta':'nota')+'">'+(b.tipo==='meta'?'meta':'nota')+'</span><span>'+escaparHtml(b.texto)+'</span><button onclick="removerMem('+i+')">×</button></div>').join('')||'<div class="vazio">Nenhuma memória ainda. Grave metas e notas — o Jarvis usa isso no digest e nas conversas.</div>';
-  montarNós();
-}
-window.removerMem=(i)=>{BRAIN.splice(i,1);LS.set('jarvis_brain',BRAIN);renderBrain();};
-function montarNós(){
-  const w=cv.width=cv.clientWidth,h=cv.height=cv.clientHeight;
-  nós=[{x:w/2,y:h/2,r:16,cor:'#28e0ff',label:'JARVIS',centro:true}];
-  BRAIN.forEach((b,i)=>{const ang=(i/Math.max(BRAIN.length,1))*Math.PI*2;const rad=Math.min(w,h)*0.32;
-    nós.push({x:w/2+Math.cos(ang)*rad,y:h/2+Math.sin(ang)*rad,r:b.tipo==='meta'?11:8,cor:b.tipo==='meta'?'#28e0ff':'#7ad3a0',label:b.texto.slice(0,22),vx:0,vy:0,ang,rad});});
-}
-let tGrafo=0;
-function animarGrafo(){
-  tGrafo+=0.01;const w=cv.width,h=cv.height;ctx.clearRect(0,0,w,h);
-  // arestas
-  ctx.strokeStyle='rgba(40,224,255,.18)';ctx.lineWidth=1;
-  for(let i=1;i<nós.length;i++){ctx.beginPath();ctx.moveTo(nós[0].x,nós[0].y);ctx.lineTo(nós[i].x,nós[i].y);ctx.stroke();}
-  // nós
-  nós.forEach((n,i)=>{
-    if(!n.centro){n.x=w/2+Math.cos(n.ang+tGrafo*0.3)*n.rad;n.y=h/2+Math.sin(n.ang+tGrafo*0.3)*n.rad;}
-    const pulso=n.centro?(1+Math.sin(tGrafo*3)*0.12):1;
-    ctx.beginPath();ctx.arc(n.x,n.y,n.r*pulso,0,7);ctx.fillStyle=n.cor;ctx.shadowColor=n.cor;ctx.shadowBlur=14;ctx.fill();ctx.shadowBlur=0;
-    ctx.fillStyle='rgba(207,239,251,.85)';ctx.font=(n.centro?'bold 11px':'10px')+' Segoe UI';ctx.textAlign='center';
-    ctx.fillText(n.label,n.x,n.y+n.r+13);
-  });
-  requestAnimationFrame(animarGrafo);
-}
+function atualizarHUD(){const n=contarAcao();$('#hud-acao-n').textContent=n;$('#hud-badge').classList.toggle('show',n>0);const nb=$('#nav-email-badge');nb.textContent=n;nb.style.display=n>0?'inline-block':'none';}
 
 /* ══════════════════════════════════════════════════════════════════════
-   HUD — badge de e-mails de ação
-   ══════════════════════════════════════════════════════════════════════ */
-function atualizarContextoHUD(){
-  const n=contarAcao();
-  const badge=$('#hud-badge');const nav=$('#nav-email-badge');
-  $('#hud-acao-n').textContent=n;
-  badge.classList.toggle('show',n>0);
-  nav.textContent=n;nav.style.display=n>0?'inline-block':'none';
-}
-
-/* ══════════════════════════════════════════════════════════════════════
-   NAVEGAÇÃO / TABS
+   NAVEGAÇÃO
    ══════════════════════════════════════════════════════════════════════ */
 function irPara(tab){
   $$('nav button').forEach(b=>b.classList.toggle('ativo',b.dataset.tab===tab));
-  $$('.painel').forEach(p=>p.classList.remove('ativo'));
-  $('#painel-'+tab).classList.add('ativo');
-  if(tab==='agenda')carregarAgenda();
-  if(tab==='emails')carregarEmails();
-  if(tab==='noticias')carregarNoticias();
-  if(tab==='brain')montarNós();
+  $$('.painel').forEach(p=>p.classList.remove('ativo'));$('#painel-'+tab).classList.add('ativo');
+  if(tab==='agenda')carregarAgenda();if(tab==='emails')carregarEmails();if(tab==='noticias')carregarNoticias();if(tab==='brain')renderGrafo();
 }
 $$('nav button').forEach(b=>b.addEventListener('click',()=>irPara(b.dataset.tab)));
 
 /* ══════════════════════════════════════════════════════════════════════
-   MODAL DE CONFIGURAÇÃO
+   CONFIG MODAL
    ══════════════════════════════════════════════════════════════════════ */
 function abrirConfig(){
-  $('#cfg-apikey').value=API_KEY;
-  $('#cfg-cidade').value=CONFIG.cidade;
-  $('#cfg-economia').checked=CONFIG.economia;
-  $('#cfg-tts').checked=CONFIG.tts;
-  $('#cfg-clima').checked=CONFIG.clima;
+  $('#cfg-cidade').value=CONFIG.cidade;$('#cfg-economia').checked=CONFIG.economia;$('#cfg-tts').checked=CONFIG.tts;$('#cfg-clima').checked=CONFIG.clima;
   $$('#cfg-modelo button').forEach(b=>b.classList.toggle('on',b.dataset.m===CONFIG.model));
-  $('#cfg-noticias-assuntos').value=NEWS_CFG.assuntos.join('\n');
-  $('#cfg-noticias-qtd').value=NEWS_CFG.qtd;
-  $('#cfg-noticias-hl').value=NEWS_CFG.hl;$('#cfg-noticias-gl').value=NEWS_CFG.gl;
-  renderCfgAgendas();renderCfgEmails();
-  $('#modal-config').classList.add('aberto');
+  $('#cfg-noticias-assuntos').value=NEWS_CFG.assuntos.join('\n');$('#cfg-noticias-qtd').value=NEWS_CFG.qtd;$('#cfg-noticias-hl').value=NEWS_CFG.hl;$('#cfg-noticias-gl').value=NEWS_CFG.gl;
+  renderCfgAgendas();renderCfgEmails();$('#modal-config').classList.add('aberto');
 }
-function fecharConfig(){$('#modal-config').classList.remove('aberto');}
-$('#btn-config').addEventListener('click',abrirConfig);
-$('#cfg-fechar').addEventListener('click',fecharConfig);
-$('#cfg-cancelar').addEventListener('click',fecharConfig);
-$$('.cfg-tabs button').forEach(b=>b.addEventListener('click',()=>{
-  $$('.cfg-tabs button').forEach(x=>x.classList.remove('ativo'));b.classList.add('ativo');
-  $$('.cfg-sec').forEach(s=>s.classList.remove('ativo'));$('#cfg-'+b.dataset.cfg).classList.add('ativo');
-}));
+$('#btn-config').onclick=abrirConfig;$('#cfg-fechar').onclick=()=>$('#modal-config').classList.remove('aberto');$('#cfg-cancelar').onclick=()=>$('#modal-config').classList.remove('aberto');
+$$('.cfg-tabs button').forEach(b=>b.addEventListener('click',()=>{$$('.cfg-tabs button').forEach(x=>x.classList.remove('ativo'));b.classList.add('ativo');$$('.cfg-sec').forEach(s=>s.classList.remove('ativo'));$('#cfg-'+b.dataset.cfg).classList.add('ativo');}));
 $$('#cfg-modelo button').forEach(b=>b.addEventListener('click',()=>{$$('#cfg-modelo button').forEach(x=>x.classList.remove('on'));b.classList.add('on');}));
-
-function renderCfgAgendas(){
-  $('#cfg-agendas-lista').innerHTML=CALENDARS.map((c,i)=>`
-    <div class="item-cfg"><button class="rm" onclick="rmAgenda(${i})">×</button>
-      <div class="linha">
-        <label class="campo" style="flex:2"><span>Nome</span><input data-cal="${i}" data-f="nome" value="${escaparAttr(c.nome)}"></label>
-        <label class="campo cor-col"><span>Cor</span><input type="color" class="cor-input" data-cal="${i}" data-f="cor" value="${c.cor}"></label>
-      </div>
-      <label class="campo"><span>Endereço secreto iCal</span><input type="password" data-cal="${i}" data-f="url" value="${escaparAttr(c.url)}" placeholder="https://calendar.google.com/calendar/ical/.../basic.ics"></label>
-    </div>`).join('');
-}
-window.rmAgenda=(i)=>{CALENDARS.splice(i,1);renderCfgAgendas();};
-$('#cfg-add-agenda').addEventListener('click',()=>{CALENDARS.push({nome:'Agenda '+(CALENDARS.length+1),cor:'#28e0ff',url:''});renderCfgAgendas();});
-
-function renderCfgEmails(){
-  $('#cfg-emails-lista').innerHTML=EMAILS_CFG.map((c,i)=>`
-    <div class="item-cfg"><button class="rm" onclick="rmEmail(${i})">×</button>
-      <div class="linha">
-        <label class="campo" style="flex:2"><span>E-mail</span><input data-em="${i}" data-f="email" value="${escaparAttr(c.email)}"></label>
-        <label class="campo cor-col"><span>Cor</span><input type="color" class="cor-input" data-em="${i}" data-f="cor" value="${c.cor}"></label>
-      </div>
-      <div class="linha">
-        <label class="campo" style="flex:2"><span>Apelido</span><input data-em="${i}" data-f="apelido" value="${escaparAttr(c.apelido)}"></label>
-        <label class="campo"><span>Porta</span><input type="number" data-em="${i}" data-f="porta" value="${c.porta||993}"></label>
-      </div>
-      <div class="linha">
-        <label class="campo" style="flex:2"><span>Host IMAP</span><input data-em="${i}" data-f="host" value="${escaparAttr(c.host)}"></label>
-      </div>
-      <label class="campo"><span>Senha de app (16 letras)</span><input type="password" data-em="${i}" data-f="senha" value="${escaparAttr(c.senha)}" placeholder="xxxx xxxx xxxx xxxx"></label>
-    </div>`).join('');
-}
-window.rmEmail=(i)=>{EMAILS_CFG.splice(i,1);renderCfgEmails();};
-$('#cfg-add-email').addEventListener('click',()=>{EMAILS_CFG.push({email:'',host:'imap.gmail.com',porta:993,apelido:'Nova conta',cor:'#28e0ff',senha:''});renderCfgEmails();});
-
-$('#cfg-salvar').addEventListener('click',()=>{
-  API_KEY=$('#cfg-apikey').value.trim();
-  CONFIG.cidade=$('#cfg-cidade').value.trim()||'Porto Alegre';
-  CONFIG.economia=$('#cfg-economia').checked;
-  CONFIG.tts=$('#cfg-tts').checked;
-  CONFIG.clima=$('#cfg-clima').checked;
+function renderCfgAgendas(){$('#cfg-agendas-lista').innerHTML=CALENDARS.map((c,i)=>'<div class="item-cfg"><button class="rm" onclick="rmAgenda('+i+')">×</button><div class="linha"><label class="campo" style="flex:2"><span>Nome</span><input data-cal="'+i+'" data-f="nome" value="'+escaparAttr(c.nome)+'"></label><label class="campo"><span>Cor</span><input type="color" class="cor-input" data-cal="'+i+'" data-f="cor" value="'+c.cor+'"></label></div><label class="campo"><span>Endereço secreto iCal</span><input type="password" data-cal="'+i+'" data-f="url" value="'+escaparAttr(c.url)+'" placeholder="https://calendar.google.com/calendar/ical/.../basic.ics"></label></div>').join('');}
+window.rmAgenda=i=>{CALENDARS.splice(i,1);renderCfgAgendas();};
+$('#cfg-add-agenda').onclick=()=>{CALENDARS.push({nome:'Agenda '+(CALENDARS.length+1),cor:'#28e0ff',url:''});renderCfgAgendas();};
+function renderCfgEmails(){$('#cfg-emails-lista').innerHTML=EMAILS_CFG.map((c,i)=>'<div class="item-cfg"><button class="rm" onclick="rmEmail('+i+')">×</button><div class="linha"><label class="campo" style="flex:2"><span>E-mail</span><input data-em="'+i+'" data-f="email" value="'+escaparAttr(c.email)+'"></label><label class="campo"><span>Cor</span><input type="color" class="cor-input" data-em="'+i+'" data-f="cor" value="'+c.cor+'"></label></div><div class="linha"><label class="campo" style="flex:2"><span>Apelido</span><input data-em="'+i+'" data-f="apelido" value="'+escaparAttr(c.apelido)+'"></label><label class="campo"><span>Porta</span><input type="number" data-em="'+i+'" data-f="porta" value="'+(c.porta||993)+'"></label></div><label class="campo"><span>Host IMAP</span><input data-em="'+i+'" data-f="host" value="'+escaparAttr(c.host)+'"></label><label class="campo"><span>Senha de app (16 letras)</span><input type="password" data-em="'+i+'" data-f="senha" value="'+escaparAttr(c.senha)+'" placeholder="xxxx xxxx xxxx xxxx"></label></div>').join('');}
+window.rmEmail=i=>{EMAILS_CFG.splice(i,1);renderCfgEmails();};
+$('#cfg-add-email').onclick=()=>{EMAILS_CFG.push({email:'',host:'imap.gmail.com',porta:993,apelido:'Nova conta',cor:'#28e0ff',senha:''});renderCfgEmails();};
+$('#cfg-salvar').onclick=()=>{
+  CONFIG.cidade=$('#cfg-cidade').value.trim()||'Porto Alegre';CONFIG.economia=$('#cfg-economia').checked;CONFIG.tts=$('#cfg-tts').checked;CONFIG.clima=$('#cfg-clima').checked;
   CONFIG.model=$('#cfg-modelo button.on')?.dataset.m||CONFIG.model;
-  // ler agendas
   $$('#cfg-agendas-lista [data-cal]').forEach(inp=>{CALENDARS[+inp.dataset.cal][inp.dataset.f]=inp.value;});
-  // ler emails
   $$('#cfg-emails-lista [data-em]').forEach(inp=>{const v=inp.dataset.f==='porta'?(+inp.value||993):inp.value;EMAILS_CFG[+inp.dataset.em][inp.dataset.f]=v;});
-  // noticias
-  NEWS_CFG.assuntos=$('#cfg-noticias-assuntos').value.split('\n').map(s=>s.trim()).filter(Boolean);
-  NEWS_CFG.qtd=+$('#cfg-noticias-qtd').value||5;
-  NEWS_CFG.hl=$('#cfg-noticias-hl').value.trim()||'pt-BR';
-  NEWS_CFG.gl=$('#cfg-noticias-gl').value.trim()||'BR';
-  salvarConfig();fecharConfig();toast('Configurações salvas, '+USUARIO+'.');
-  atualizarContextoHUD();
-});
+  NEWS_CFG.assuntos=$('#cfg-noticias-assuntos').value.split('\n').map(s=>s.trim()).filter(Boolean);NEWS_CFG.qtd=+$('#cfg-noticias-qtd').value||5;NEWS_CFG.hl=$('#cfg-noticias-hl').value.trim()||'pt-BR';NEWS_CFG.gl=$('#cfg-noticias-gl').value.trim()||'BR';
+  salvarConfig();$('#modal-config').classList.remove('aberto');toast('Configurações salvas, '+USUARIO+'.');atualizarHUD();
+};
 
 /* ══════════════════════════════════════════════════════════════════════
-   EVENTOS DE ENTRADA
+   API KEY (localStorage anthropic_key)
    ══════════════════════════════════════════════════════════════════════ */
-$('#btn-enviar').addEventListener('click',enviar);
-$('#chat-input').addEventListener('keydown',e=>{if(e.key==='Enter')enviar();});
-function enviar(){const inp=$('#chat-input');const t=inp.value.trim();if(!t)return;inp.value='';processarEntrada(t);}
-$('#btn-mic').addEventListener('click',toggleMic);
-$('#btn-digest').addEventListener('click',()=>gerarDigest(false));
-$('#brain-add-btn').addEventListener('click',addBrain);
-$('#brain-input').addEventListener('keydown',e=>{if(e.key==='Enter')addBrain();});
-function addBrain(){
-  const inp=$('#brain-input');let t=inp.value.trim();if(!t)return;
-  const meta=/^(meta|objetivo)[:\-]/i.test(t);t=t.replace(/^(meta|objetivo)[:\-]\s*/i,'');
-  BRAIN.push({tipo:meta?'meta':'nota',texto:t});LS.set('jarvis_brain',BRAIN);inp.value='';renderBrain();toast('Memória gravada.');
-}
+$('#apikey').value=API_KEY;
+$('#apikey-ok').textContent=API_KEY?'✓ chave salva':'';
+$('#apikey').addEventListener('change',()=>{API_KEY=$('#apikey').value.trim();localStorage.setItem('anthropic_key',API_KEY);$('#apikey-ok').textContent=API_KEY?'✓ chave salva':'';toast('Chave salva.');});
 
 /* ══════════════════════════════════════════════════════════════════════
-   BOOT
+   ENTRADAS
    ══════════════════════════════════════════════════════════════════════ */
-async function boot(){
-  renderBrain();animarGrafo();
-  await checarAntena();
-  setInterval(checarAntena,60000);
-  // refresh automáticos
+$('#chat-input').addEventListener('keydown',e=>{if(e.key==='Enter'){const t=e.target.value.trim();if(t){e.target.value='';processarEntrada(t);}}});
+$('#btn-mic').onclick=toggleMic;
+$('#btn-stop').onclick=()=>{try{speechSynthesis.cancel();}catch(e){}setEstado(ouvindo?'ouvindo':'ocioso');};
+$('#btn-digest').onclick=()=>gerarDigest(false);
+orb().addEventListener('click',toggleMic);
+
+/* ══════════════════════════════════════════════════════════════════════
+   BOOT → ATIVAÇÃO → APP
+   ══════════════════════════════════════════════════════════════════════ */
+$('#boot-nome').textContent=CONFIG.name.toUpperCase();
+$('#ativ-nome').textContent=CONFIG.name.toUpperCase();
+document.title=CONFIG.name;
+setTimeout(()=>{$('#boot').classList.add('fade-out');setTimeout(()=>{$('#boot').classList.add('escondido');$('#ativacao').classList.remove('escondido');},800);},2200);
+
+$('#btn-ativar').onclick=async()=>{
+  $('#ativacao').classList.add('fade-out');
+  setTimeout(()=>$('#ativacao').classList.add('escondido'),800);
+  $('#app').classList.remove('escondido');
+  renderGrafo();atualizarHUD();
+  await checarAntena();setInterval(checarAntena,60000);
   setInterval(()=>{if($('#painel-emails').classList.contains('ativo'))carregarEmails();},(CONFIG.emailsIntervalo||15)*60000);
   setInterval(()=>{if($('#painel-agenda').classList.contains('ativo'))carregarAgenda();},10*60000);
-  // saudação
-  const primeiroDoDia=LS.get('jarvis_last_boot','')!==new Date().toDateString();
-  LS.set('jarvis_last_boot',new Date().toDateString());
-  responder('Sistemas online, '+USUARIO+'. '+(API_KEY?'Como posso ajudá-lo?':'Cole sua chave da API no ⚙ para me dar voz completa.'),{falarTb:true});
+  // saudação + começa a ouvir (o clique é o gesto que libera microfone/áudio)
+  iniciarEscuta();
+  await jarvisFala('Sistemas online. Estou ouvindo, '+USUARIO+'.');
   // Morning Digest automático na 1ª ativação do dia
-  if(primeiroDoDia&&antenaOnline){setTimeout(()=>gerarDigest(true),1500);}
-}
-window.addEventListener('resize',()=>montarNós());
-boot();
+  const primeiro=localStorage.getItem('jarvis_last_boot')!==new Date().toDateString();
+  localStorage.setItem('jarvis_last_boot',new Date().toDateString());
+  if(primeiro&&antenaOnline)setTimeout(()=>gerarDigest(true),1200);
+};
+
+window.addEventListener('resize',()=>{if($('#painel-brain').classList.contains('ativo'))renderGrafo();});
 </script>
 </body>
 </html>
