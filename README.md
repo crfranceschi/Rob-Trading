@@ -1,73 +1,32 @@
-# Robô de Trading XP – Modo Simulado (Paper Trading)
+# J.A.R.V.I.S. — Assistente Pessoal de Voz
 
-Projeto educacional de robô de trading em Python, focado no investidor pessoa física brasileiro que tem conta na XP Investimentos e deseja começar em **modo 100% simulado**, sem arriscar dinheiro real.
+Assistente pessoal estilo "Jarvis" que roda **direto no navegador**, com comando de voz, cérebro (API do Claude) e um **Second Brain** visual (grafo neural animado) que guarda metas/projetos e personaliza as respostas.
 
-## Avisos de Risco
+Em cima disso, 4 módulos integrados: **Agenda** (agendas Google numa timeline única), **E-mails** (lê e tria contas IMAP em AÇÃO / INFO / RUÍDO), **Notícias** (manchetes por assunto) e **Morning Digest** (briefing falado do dia: agenda + e-mails de ação + notícias + clima).
 
-- **NÃO é recomendação de investimento.** Use por sua conta e risco.
-- O software é fornecido "como está", para fins educacionais.
-- A regulação da CVM e a política da XP devem ser observadas antes de qualquer integração real.
-- Teste exaustivamente em simulação antes de considerar operar com dinheiro real.
-- Para ativar integração real com XP (`xp_live`): leia a documentação em [developer.xpinc.com](https://developer.xpinc.com), configure credenciais, aceite os termos e realize testes prévios em simulação.
+## Arquivos
 
-## Instalação
+- `jarvis.html` — o app inteiro (abre com dois cliques no navegador). HTML + CSS + JS puro, zero dependências.
+- `server.js` — a "antena": servidor Node puro (zero `npm install`) que busca agenda, e-mails e notícias driblando o bloqueio de CORS do navegador. Escuta só em `127.0.0.1:4242`.
 
-```bash
-pip3 install -r requirements.txt
-```
-*No macOS, use `pip3` se `pip` não existir. Você pode também usar um ambiente virtual:*
-```bash
-python3 -m venv venv
-source venv/bin/activate   # macOS/Linux
-pip install -r requirements.txt
-```
+## Como usar
 
-## Uso
+1. Terminal na pasta: `node server.js` (deixe aberto — é a antena).
+2. Abra o `jarvis.html` com dois cliques (de preferência no **Chrome**).
+3. Cole sua **API key da Anthropic** (console.anthropic.com) no campo do topo e permita o **microfone**.
+4. Clique em **► ATIVAR SISTEMA** e diga **"Jarvis, bom dia"**.
+5. No **⚙**: cole os links **iCal** das agendas e as **senhas de app** dos e-mails.
 
-### Backtest (demonstração)
-```bash
-python3 main.py backtest
-python3 main.py backtest --strategy momentum
-python3 main.py backtest --strategy mean_reversion
-```
+> Sem a antena ligada, o Jarvis continua funcionando (voz, chat, Second Brain); só os painéis de Agenda/E-mails/Notícias avisam que a antena está offline.
 
-### Simulação (paper trading)
-```bash
-python3 main.py simulate
-python3 main.py simulate --days 90
-```
+## Comandos de voz
 
-### Dashboard
-```bash
-python3 -m streamlit run dashboard.py
-# ou:
-python3 main.py dashboard
-```
+- "Jarvis, minha agenda" · "próximo compromisso" · "agenda da semana"
+- "Jarvis, meus e-mails" · "tem e-mail importante?"
+- "Jarvis, notícias" · "notícias de {assunto}"
+- "Jarvis, bom dia" (dispara o Morning Digest)
+- "Jarvis, atualizar e-mails / notícias"
 
-## Estrutura do Projeto
+## Privacidade
 
-- `config.yaml` – Parâmetros (modo, risco, estratégias, ativos)
-- `data_fetch.py` – Coleta de dados (yfinance)
-- `indicators.py` – Indicadores técnicos (RSI, MACD, Bollinger, ATR)
-- `risk_management.py` – Gestão de risco
-- `order_execution.py` – Paper trading e stub XP
-- `strategies/` – Estratégias (momentum, mean reversion, hybrid)
-- `trading_engine.py` – Engine principal
-- `backtester.py` – Backtesting
-- `memory_learning.py` – Memória e aprendizado incremental
-- `context_macro.py` – Notícias e commodities
-- `dashboard.py` – Interface Streamlit
-
-## Configuração
-
-Edite `config.yaml` para ajustar:
-- Capital inicial
-- Limites de risco (perda diária, drawdown, stop-loss)
-- Estratégias ativas
-- Ativos monitorados (B3 e globais)
-
-## Testes
-
-```bash
-python3 -m pytest tests/ -v
-```
+Chave da API, links iCal secretos e senhas de app ficam **só no seu navegador** (localStorage). As senhas viajam apenas até a antena local e o seu provedor de e-mail — nunca para a IA. A antena nunca registra credenciais nos logs.
